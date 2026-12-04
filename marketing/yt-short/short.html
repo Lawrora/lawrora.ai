@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Lawrora · YouTube Short</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<style>
+  /* 1080x1920 vertical frame. Everything is driven by render(t) below, so every
+     frame is deterministic and can be captured one at a time. Keep key content
+     between y=180 and y=1480: Shorts overlays the bottom and right edges. */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0a0a0c; }
+  body { font-family: "Geist", Arial, sans-serif; color: #F7F7F2; }
+  .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+  .mono { font-family: "Geist Mono", Consolas, monospace; }
+  #stage { position: absolute; inset: 0; overflow: hidden; }
+  .glow { position: absolute; border-radius: 50%; filter: blur(160px); }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .center { position: absolute; left: 70px; right: 70px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .w { display: inline-block; opacity: 0; will-change: transform, opacity, filter; }
+  [data-in] { opacity: 0; }
+
+  .card { background: rgba(19,19,22,.96); border: 1.5px solid rgba(255,255,255,.12); border-top: 4px solid var(--accent); border-radius: 36px; box-shadow: 0 40px 90px -20px rgba(0,0,0,.7); }
+  .label { font-size: 21px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+  .pill { display: inline-block; border: 2px solid rgba(255,255,255,.22); border-radius: 999px; padding: 8px 22px; font-size: 25px; font-weight: 600; color: rgba(255,255,255,.85); }
+  .pill.ok { border-color: transparent; background: rgba(31,122,77,.3); color: #8fdcb0; }
+  .event { position: absolute; display: flex; align-items: center; gap: 22px; width: 600px; padding: 24px 26px; border-radius: 26px; box-shadow: 0 30px 60px -16px rgba(0,0,0,.75); }
+  .event .ic { width: 70px; height: 70px; border-radius: 18px; display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; }
+  .event .t { font-size: 28px; font-weight: 600; }
+  .event .d { font-size: 23px; opacity: .7; margin-top: 2px; }
+  .event .tm { font-size: 20px; opacity: .5; margin-left: auto; align-self: flex-start; }
+  .green { background: #e8f4ec; color: #0c3a25; } .green .ic { background: #1f7a4d; }
+  .blue  { background: #e9f0fb; color: #0d2a52; } .blue .ic  { background: #2459b8; }
+  .red   { background: #fbeceb; color: #4a1414; } .red .ic   { background: #b42828; }
+  .row { display: flex; justify-content: space-between; }
+  svg.i { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Case file strip */
+  #file { position: absolute; left: 70px; right: 70px; top: 1290px; padding: 26px 30px; border-radius: 30px; border: 1.5px solid rgba(255,255,255,.1); background: rgba(255,255,255,.035); opacity: 0; }
+  #file .dots { display: flex; gap: 14px; margin-top: 18px; }
+  #file .dot { flex: 1; height: 12px; border-radius: 6px; }
+  #file .cur { font-size: 30px; margin-top: 16px; color: rgba(255,255,255,.9); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow" id="g1" style="width:900px;height:900px;left:-200px;top:-250px;background:#e9e3d5;opacity:.16"></div>
+  <div class="glow" id="g2" style="width:1000px;height:1000px;right:-350px;bottom:-200px;background:#8d939c;opacity:.2"></div>
+  <div class="glow" id="g3" style="width:800px;height:900px;left:140px;top:520px;opacity:.22"></div>
+
+  <!-- Case clock -->
+  <div id="clock" style="position:absolute;left:70px;right:70px;top:190px;opacity:0">
+    <div class="mono" style="font-size:22px;letter-spacing:.12em;color:rgba(255,255,255,.5)">CASE #2611 · MARIA ALVAREZ</div>
+    <div id="clockText" class="serif" style="font-size:68px;line-height:1;margin-top:14px"></div>
+  </div>
+
+  <!-- 1 · Hook -->
+  <div class="scene" data-s="0" data-e="4.6">
+    <div class="center" style="top:560px">
+      <div class="serif split" data-at="0.2" style="font-size:150px;line-height:.95">It's 2:14 AM.</div>
+      <div class="serif split" data-at="1.6" style="font-size:84px;line-height:1.05;margin-top:60px;color:rgba(255,255,255,.75)">A new client is calling your law firm.</div>
+      <div class="split" data-at="3.0" style="font-size:44px;margin-top:70px;color:rgba(255,255,255,.55)">Who picks up?</div>
+    </div>
+  </div>
+
+  <!-- 2 · Ring -->
+  <div class="scene" data-s="4.6" data-e="8.6">
+    <div class="center" style="top:430px">
+      <div data-in="4.8" style="display:flex;align-items:center;gap:14px;border:2px solid rgba(255,255,255,.15);border-radius:999px;padding:14px 30px;font-size:30px;color:rgba(255,255,255,.65)">
+        <svg class="i" viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        Office closed · Saturday 2:14 AM
+      </div>
+      <div style="position:relative;width:420px;height:420px;margin-top:90px;display:flex;align-items:center;justify-content:center">
+        <span class="wave" style="position:absolute;inset:0;border-radius:50%;border:5px solid #22c55e"></span>
+        <span class="wave" style="position:absolute;inset:0;border-radius:50%;border:5px solid #22c55e"></span>
+        <span class="wave" style="position:absolute;inset:0;border-radius:50%;border:5px solid #22c55e"></span>
+        <span id="phone" style="position:relative;width:230px;height:230px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#22c55e;box-shadow:0 0 140px rgba(34,197,94,.5)">
+          <svg id="phoneIc" class="i" viewBox="0 0 24 24" style="width:96px;height:96px;stroke-width:1.8"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
+          <svg id="checkIc" class="i" viewBox="0 0 24 24" style="width:110px;height:110px;stroke-width:2.6;display:none"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+      </div>
+      <div class="mono" style="font-size:30px;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-top:90px">INTAKE LINE · (512) 555-0148</div>
+      <div id="ringText" style="font-size:72px;font-weight:600;margin-top:24px"></div>
+    </div>
+  </div>
+
+  <!-- 3 · Intake call -->
+  <div class="scene" data-s="8.6" data-e="16.4" style="--accent:#3b82f6">
+    <div class="card" data-in="8.8" style="position:absolute;left:70px;right:70px;top:420px">
+      <div class="row" style="padding:30px 36px;border-bottom:1.5px solid rgba(255,255,255,.1);font-size:28px;font-weight:600">
+        <span style="display:flex;align-items:center;gap:14px"><span id="liveDot" style="width:16px;height:16px;border-radius:50%;background:#e5484d"></span><span id="liveLabel">Live call</span></span>
+        <span id="callTime" class="mono" style="color:rgba(255,255,255,.55);font-weight:400"></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:24px;height:110px;padding:0 36px;border-bottom:1.5px solid rgba(255,255,255,.1)">
+        <span id="speaker" style="width:130px;font-size:21px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45)"></span>
+        <div id="bars" style="flex:1;display:flex;align-items:center;gap:7px;height:70px"></div>
+      </div>
+      <div id="chat" style="height:520px;padding:28px 36px;display:flex;flex-direction:column;justify-content:flex-end;gap:24px;overflow:hidden"></div>
+      <div id="tags" style="min-height:120px;padding:26px 36px;border-top:1.5px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start"></div>
+    </div>
+  </div>
+
+  <!-- 4 · Match -->
+  <div class="scene" data-s="16.4" data-e="21.2" style="--accent:#8b5cf6">
+    <div class="card" data-in="16.6" style="position:absolute;left:70px;right:70px;top:520px;padding:44px">
+      <div class="label">Matched lawyer</div>
+      <div style="display:flex;align-items:center;gap:26px;margin-top:22px">
+        <span style="width:104px;height:104px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700">PS</span>
+        <div><div style="font-size:42px;font-weight:700">Priya Sharma</div><div style="font-size:27px;color:rgba(255,255,255,.55);margin-top:4px">Licensed in TX · available · best rear-end record</div></div>
+      </div>
+      <div style="margin-top:34px;border:1.5px solid rgba(255,255,255,.1);border-radius:20px;padding:24px 28px">
+        <div style="font-size:31px;font-weight:600">Maria Alvarez · Auto accident</div>
+        <div style="font-size:26px;color:rgba(255,255,255,.5);margin-top:4px">Rear-end · Austin, TX · Injury: moderate</div>
+      </div>
+      <div style="display:flex;gap:18px;margin-top:34px">
+        <span id="accept" style="border:2.5px solid rgba(255,255,255,.3);border-radius:16px;padding:16px 40px;font-size:29px;font-weight:700">Accept</span>
+        <span style="border:2.5px solid rgba(255,255,255,.15);border-radius:16px;padding:16px 40px;font-size:29px;font-weight:700;color:rgba(255,255,255,.45)">Decline</span>
+      </div>
+    </div>
+    <div data-in="17.5" data-out="19.4" style="position:absolute;right:70px;top:400px;width:600px;border-radius:32px;border:1.5px solid rgba(255,255,255,.15);background:#1d1d21;padding:26px 32px;box-shadow:0 30px 70px rgba(0,0,0,.6)">
+      <div class="row" style="font-size:21px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45)"><span>Text to Priya</span><span>now</span></div>
+      <div style="font-size:30px;line-height:1.3;margin-top:8px">New lead matched to you. Review it on your Leads page.</div>
+    </div>
+    <div class="event blue" data-in="19.6" style="left:70px;top:1090px">
+      <span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 10v6M9 13h6M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span>
+      <div><div class="t">Case #2611 opened</div><div class="d">Retainer emailed for e-signature</div></div><span class="tm mono">2:17 AM</span>
+    </div>
+  </div>
+
+  <!-- 5 · Case work -->
+  <div class="scene" data-s="21.2" data-e="25.8" style="--accent:#14b8a6">
+    <div style="position:absolute;left:70px;right:70px;top:430px;display:flex;flex-direction:column;gap:24px">
+      <div class="card" data-in="21.4" style="padding:34px 40px">
+        <div class="label">Retainer</div>
+        <div class="row" style="align-items:flex-end;margin-top:12px">
+          <div style="font-size:31px">Firm fee agreement</div>
+          <div data-in="22.2" style="text-align:right"><div class="serif" style="font-size:58px;font-style:italic;line-height:1">Maria Alvarez</div><div style="font-size:23px;color:rgba(255,255,255,.5);margin-top:6px">Signed Mar 9 via DocuSign</div></div>
+        </div>
+      </div>
+      <div class="card" data-in="21.7" style="padding:34px 40px">
+        <div class="label">Statute of limitations</div>
+        <div data-in="23.0" style="margin-top:12px"><div style="font-size:52px;font-weight:700">Mar 3, 2028</div><div style="font-size:25px;color:rgba(255,255,255,.5);margin-top:4px">Entered by Priya Sharma · reminders on</div></div>
+      </div>
+      <div class="card" data-in="22.0" style="padding:34px 40px">
+        <div class="label">Medical events</div>
+        <div style="margin-top:8px;font-size:29px">
+          <div class="row" data-in="23.6" style="padding:14px 0;border-bottom:1.5px solid rgba(255,255,255,.1)"><span>Urgent care visit</span><span style="color:rgba(255,255,255,.45)">Mar 4</span></div>
+          <div class="row" data-in="23.8" style="padding:14px 0;border-bottom:1.5px solid rgba(255,255,255,.1)"><span>MRI, cervical spine</span><span style="color:rgba(255,255,255,.45)">Mar 11</span></div>
+          <div class="row" data-in="24.0" style="padding:14px 0"><span>Physical therapy × 14</span><span style="color:rgba(255,255,255,.45)">Mar 18 – May 20</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 · Demand letter -->
+  <div class="scene" data-s="25.8" data-e="30.4" style="--accent:#f97316">
+    <div data-in="26.0" style="position:absolute;left:110px;right:110px;top:420px;transform-origin:center">
+      <div style="transform:rotate(-2deg);background:#fbfaf7;color:#000;border-radius:14px;border-top:10px solid #f97316;padding:50px 56px;box-shadow:0 40px 90px rgba(0,0,0,.6);height:800px">
+        <div class="serif" style="font-size:62px;line-height:1">Hale &amp; Ortiz</div>
+        <div style="font-size:19px;letter-spacing:.2em;text-transform:uppercase;color:rgba(0,0,0,.5);margin-top:8px">Personal injury law · Austin, TX</div>
+        <div style="font-size:27px;margin-top:30px"><b>Re:</b> Maria Alvarez · Date of loss Mar 3, 2026</div>
+        <div data-in="26.7" style="margin-top:30px;font-size:27px;line-height:1.35"><div style="font-size:20px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.5)">Injuries and treatment</div>Urgent care, cervical MRI and 14 physical therapy sessions. Medical specials: $9,420.</div>
+        <div data-in="27.6" style="margin-top:26px;font-size:27px;line-height:1.35"><div style="font-size:20px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.5)">Liability</div>Your insured struck Ms. Alvarez's stopped vehicle from behind on I-35 and was cited at the scene…</div>
+        <div data-in="28.5" style="margin-top:26px;padding-top:20px;border-top:2px solid rgba(0,0,0,.15);font-size:36px"><b>Demand:</b> $55,000</div>
+      </div>
+    </div>
+    <div class="event blue" data-in="29.1" style="right:70px;top:1150px">
+      <span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zM21.854 2.147l-10.94 10.939"/></svg></span>
+      <div><div class="t">Lawyer reviewed · sent</div><div class="d">To Lone Star Mutual</div></div><span class="tm mono">Jun 2</span>
+    </div>
+  </div>
+
+  <!-- 7 · Settlement -->
+  <div class="scene" data-s="30.4" data-e="35.2" style="--accent:#f43f5e">
+    <div class="card" data-in="30.6" style="position:absolute;left:70px;right:70px;top:440px;padding:44px">
+      <div class="label">Negotiation</div>
+      <div style="margin-top:10px;font-size:32px">
+        <div class="row" data-in="30.9" style="padding:14px 0;border-bottom:1.5px solid rgba(255,255,255,.1)"><span style="color:rgba(255,255,255,.65)">Insurer offer</span><b>$22,000</b></div>
+        <div class="row" data-in="31.5" style="padding:14px 0;border-bottom:1.5px solid rgba(255,255,255,.1)"><span style="color:rgba(255,255,255,.65)">Firm counter-offer</span><b>$50,000</b></div>
+        <div class="row" data-in="32.1" style="padding:14px 0"><span style="color:rgba(255,255,255,.65)">Insurer offer · agreed</span><b>$48,000</b></div>
+      </div>
+      <div data-in="32.8" style="margin-top:36px">
+        <div class="label">Settlement statement</div>
+        <div style="font-size:29px;margin-top:10px;line-height:1.7">
+          <div class="row"><span style="color:rgba(255,255,255,.6)">Gross settlement</span><span>$48,000</span></div>
+          <div class="row"><span style="color:rgba(255,255,255,.6)">Fee (33⅓%)</span><span>−$16,000</span></div>
+          <div class="row"><span style="color:rgba(255,255,255,.6)">Case costs</span><span>−$1,240</span></div>
+          <div class="row"><span style="color:rgba(255,255,255,.6)">Medical liens</span><span>−$6,180</span></div>
+          <div class="row" style="border-top:2px solid rgba(255,255,255,.15);margin-top:8px;padding-top:10px;font-size:38px;font-weight:700"><span>Client net</span><span style="color:#f43f5e">$24,580</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="event green" data-in="33.8" style="left:70px;top:1150px">
+      <span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/></svg></span>
+      <div><div class="t">Fee invoice issued</div><div class="d">$17,240 · fee and costs</div></div><span class="tm mono">Jul 8</span>
+    </div>
+  </div>
+
+  <!-- 8 · Scorecard -->
+  <div class="scene" data-s="35.2" data-e="40.4">
+    <div style="position:absolute;left:70px;right:70px;top:400px">
+      <div class="serif split" data-at="35.4" style="font-size:110px;line-height:.95">First call to final invoice.</div>
+      <div style="margin-top:70px;border-top:2px solid rgba(255,255,255,.15)">
+        <div data-in="36.2" style="display:flex;align-items:baseline;gap:40px;padding:34px 0;border-bottom:1.5px solid rgba(255,255,255,.1)"><span class="serif" style="font-size:120px;line-height:1;width:300px">4 sec</span><span style="font-size:34px;color:rgba(255,255,255,.65)">to answer a 2 AM call</span></div>
+        <div data-in="36.7" style="display:flex;align-items:baseline;gap:40px;padding:34px 0;border-bottom:1.5px solid rgba(255,255,255,.1)"><span class="serif" style="font-size:120px;line-height:1;width:300px">3 min</span><span style="font-size:34px;color:rgba(255,255,255,.65)">to a matched lawyer</span></div>
+        <div data-in="37.2" style="display:flex;align-items:baseline;gap:40px;padding:34px 0"><span class="serif" style="font-size:120px;line-height:1;width:300px">3</span><span style="font-size:34px;color:rgba(255,255,255,.65)">decisions the lawyer had to make</span></div>
+      </div>
+      <div class="serif split" data-at="38.2" style="font-size:72px;font-style:italic;color:rgba(255,255,255,.6);margin-top:60px">Everything else, automated.</div>
+    </div>
+  </div>
+
+  <!-- 9 · End card -->
+  <div class="scene" data-s="40.4" data-e="99">
+    <div class="center" style="top:560px">
+      <div id="logo" class="serif" style="font-size:230px;line-height:1;letter-spacing:-.01em"></div>
+      <div class="split" data-at="41.4" style="font-size:46px;margin-top:40px;color:rgba(255,255,255,.7)">Law firm automation that never clocks out.</div>
+      <div data-in="42.4" style="margin-top:110px;background:#fff;color:#000;border-radius:999px;padding:30px 70px;font-size:44px;font-weight:600">Book a demo</div>
+      <div class="mono" data-in="42.8" style="margin-top:36px;font-size:36px;letter-spacing:.06em;color:rgba(255,255,255,.6)">lawrora.ai</div>
+    </div>
+  </div>
+
+  <!-- Caption line, one per story scene -->
+  <div id="caption" style="position:absolute;left:70px;right:70px;top:1500px;text-align:center;font-size:44px;line-height:1.25;font-weight:500"></div>
+
+  <!-- Case file progress -->
+  <div id="file">
+    <div class="row" style="font-size:21px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45)"><span>Case file</span><span id="fileCount" class="mono" style="letter-spacing:0"></span></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</div>
+
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3)
+const easeInOut = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 }
+
+// Story beats: caption, accent, clock, and the case-file step finished when the scene ends
+const STORY = [
+  { s: 4.6,  e: 8.6,  accent: "#22c55e", clock: "Sat, Mar 7 · 2:14 AM" },
+  { s: 8.6,  e: 16.4, accent: "#3b82f6", clock: "Sat, Mar 7 · 2:14 AM", cap: "No voicemail. The call is answered and qualified before anyone wakes up.", step: "Call transcript" },
+  { s: 16.4, e: 21.2, accent: "#8b5cf6", clock: "Sat, Mar 7 · 2:17 AM", cap: "Routed to the best-fit lawyer before another firm calls back.", step: "Lawyer match" },
+  { s: 21.2, e: 25.8, accent: "#14b8a6", clock: "Mar 9 – May 21", cap: "Retainer signed, deadline set, treatment tracked. Nothing retyped.", step: "Retainer & chronology" },
+  { s: 25.8, e: 30.4, accent: "#f97316", clock: "Tue, Jun 2", cap: "The demand letter is drafted from the file. The lawyer just reviews it.", step: "Demand letter" },
+  { s: 30.4, e: 35.2, accent: "#f43f5e", clock: "Jun 19 – Jul 8", cap: "The client's net and your fee invoice, worked out automatically.", step: "Settlement & invoice" },
+]
+const STEPS = STORY.filter((x) => x.step)
+
+const CHAT = [
+  { from: "caller", text: "Hi, I was rear-ended on I-35 last Tuesday. Do you handle that?", saved: ["Rear-end collision", "Incident: Mar 3"] },
+  { from: "ai", text: "We do, and I'm sorry that happened. Were you hurt?" },
+  { from: "caller", text: "Yeah, my neck. I went to urgent care the next morning.", saved: ["Injury: moderate"] },
+  { from: "ai", text: "Did the police come out to the scene?" },
+  { from: "caller", text: "They did. The other driver got a ticket.", saved: ["Fault: other driver", "Within filing deadline"] },
+]
+const CHAT_T0 = 9.3, CHAT_STEP = 1.2
+
+// Split text into words that blur in one after another
+document.querySelectorAll(".split").forEach((el) => {
+  const at = +el.dataset.at
+  el.innerHTML = el.textContent.trim().split(" ").map((w, i) => `<span class="w" data-wt="${(at + i * 0.08).toFixed(3)}">${w}</span>`).join(" ")
+})
+document.getElementById("logo").innerHTML = "Lawrora".split("").map((c, i) => `<span class="w" data-wt="${(40.6 + i * 0.07).toFixed(3)}">${c}</span>`).join("")
+
+// Build dynamic pieces
+const WAVE = [5, 9, 14, 8, 18, 11, 22, 13, 7, 16, 24, 12, 19, 9, 15, 21, 10, 17, 6, 13, 20, 8, 12, 5, 14, 18, 9, 22, 11, 7, 16, 12]
+const bars = document.getElementById("bars")
+WAVE.forEach(() => { const b = document.createElement("span"); b.style.cssText = "width:9px;border-radius:5px;flex-shrink:0"; bars.appendChild(b) })
+const chatEl = document.getElementById("chat")
+const lines = CHAT.map((l) => {
+  const p = document.createElement("div")
+  p.style.cssText = "display:flex;gap:24px;font-size:31px;line-height:1.3"
+  p.innerHTML = `<span style="width:110px;flex-shrink:0;padding-top:4px;font-size:21px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:${l.from === "ai" ? "#fff" : "rgba(255,255,255,.45)"}">${l.from === "ai" ? "AI" : "Caller"}</span><span style="color:${l.from === "ai" ? "#fff" : "rgba(255,255,255,.75)"}">${l.text}</span>`
+  chatEl.appendChild(p)
+  return p
+})
+const tagsEl = document.getElementById("tags")
+const tagEls = []
+CHAT.forEach((l, i) => (l.saved || []).forEach((s) => {
+  const el = document.createElement("span")
+  el.className = "pill" + (s === "Within filing deadline" ? " ok" : "")
+  el.textContent = s
+  tagsEl.appendChild(el)
+  tagEls.push({ el, at: CHAT_T0 + i * CHAT_STEP + 0.6 })
+}))
+const allSaved = document.createElement("span"); allSaved.className = "pill ok"; allSaved.textContent = "All answers saved · lead qualified"; tagsEl.appendChild(allSaved)
+const dotsEl = document.getElementById("dots")
+const dotEls = STEPS.map((s) => { const d = document.createElement("span"); d.className = "dot"; dotsEl.appendChild(d); return d })
+const cur = document.createElement("div"); cur.className = "cur"; document.getElementById("file").appendChild(cur)
+
+const $ = (id) => document.getElementById(id)
+const scenes = [...document.querySelectorAll(".scene")]
+const ins = [...document.querySelectorAll("[data-in]")]
+const words = [...document.querySelectorAll("[data-wt]")]
+
+function hexToRgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255] }
+function mix(a, b, k) { const x = hexToRgb(a), y = hexToRgb(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * k)).join(",")})` }
+
+function appear(el, p, dy = 40, blur = 14, scale = 1) {
+  el.style.opacity = p
+  el.style.transform = `translateY(${(1 - p) * dy}px) scale(${scale - (scale - 1) * p + (1 - p) * 0.0})`
+  el.style.filter = p < 1 ? `blur(${(1 - p) * blur}px)` : "none"
+}
+
+window.render = function (t) {
+  // Background drift
+  $("g1").style.transform = `translate(${Math.sin(t * .25) * 80}px, ${Math.cos(t * .2) * 60}px)`
+  $("g2").style.transform = `translate(${Math.cos(t * .22) * 90}px, ${Math.sin(t * .18) * 70}px)`
+
+  // Story scene and accent
+  const si = STORY.findIndex((x) => t >= x.s && t < x.e)
+  const st = STORY[si]
+  let accent = "#e9e3d5"
+  if (st) {
+    const prev = STORY[si - 1]
+    accent = prev ? mix(prev.accent, st.accent, easeOut((t - st.s) / 0.8)) : st.accent
+  }
+  $("g3").style.background = accent
+
+  // Scenes: fade in at start, fade/blur out at end
+  scenes.forEach((sc) => {
+    const s = +sc.dataset.s, e = +sc.dataset.e
+    if (t < s - 0.01 || t > e + 0.01) { sc.style.opacity = 0; sc.style.display = "none"; return }
+    sc.style.display = "block"
+    const pin = easeOut((t - s) / 0.45), pout = easeInOut((e - t) / 0.4)
+    const p = Math.min(pin, pout)
+    sc.style.opacity = p
+    // slow camera push-in across the scene
+    const k = clamp((t - s) / (e - s))
+    sc.style.transform = `scale(${1 + k * 0.035})`
+    sc.style.filter = pout < 1 ? `blur(${(1 - pout) * 16}px)` : "none"
+  })
+
+  ins.forEach((el) => {
+    const a = +el.dataset.in, o = el.dataset.out ? +el.dataset.out : null
+    let p = easeOut((t - a) / 0.5)
+    if (o !== null) p = Math.min(p, 1 - easeInOut((t - o) / 0.35))
+    appear(el, p)
+  })
+  words.forEach((el) => appear(el, easeOut((t - +el.dataset.wt) / 0.55), 30, 18))
+
+  // Clock
+  const showClock = t >= 4.6 && t < 35.2
+  const cp = Math.min(easeOut((t - 4.8) / 0.6), 1 - easeInOut((t - 34.9) / 0.3))
+  $("clock").style.opacity = showClock ? cp : 0
+  if (st) {
+    const clk = $("clockText")
+    if (clk.textContent !== st.clock) clk.textContent = st.clock
+    const cpp = easeOut((t - st.s) / 0.5)
+    clk.style.opacity = cpp; clk.style.filter = cpp < 1 ? `blur(${(1 - cpp) * 10}px)` : "none"
+  }
+
+  // Ring scene
+  const answered = t >= 7.2
+  document.querySelectorAll(".wave").forEach((w, i) => {
+    const ph = ((t - 4.8 - i * 0.5) % 1.5 + 1.5) % 1.5 / 1.5
+    w.style.opacity = answered ? 0 : (1 - ph) * 0.8
+    w.style.transform = `scale(${0.55 + ph * 0.75})`
+  })
+  $("phone").style.background = answered ? "#fff" : "#22c55e"
+  $("phone").style.color = answered ? "#000" : "#fff"
+  const pop = answered ? 1 + 0.12 * Math.sin(clamp((t - 7.2) / 0.35) * Math.PI) : 1
+  $("phone").style.transform = `scale(${pop})`
+  $("phoneIc").style.display = answered ? "none" : "block"
+  $("checkIc").style.display = answered ? "block" : "none"
+  $("phoneIc").style.transform = `rotate(${Math.sin(t * 28) * 12 * (Math.sin(t * 3) > 0 ? 1 : 0)}deg)`
+  $("ringText").textContent = answered ? "Answered in 4 seconds" : "Ringing" + ".".repeat(1 + Math.floor((t * 2.5) % 3))
+  $("ringText").style.color = answered ? "#fff" : "rgba(255,255,255,.85)"
+
+  // Intake call
+  const shown = clamp(Math.floor((t - CHAT_T0) / CHAT_STEP) + 1, 0, CHAT.length)
+  const done = t >= CHAT_T0 + CHAT.length * CHAT_STEP + 0.4
+  const lineT = (t - CHAT_T0) % CHAT_STEP
+  const speaking = !done && t >= CHAT_T0 && lineT < CHAT_STEP * 0.75
+  const speaker = speaking ? CHAT[Math.min(shown - 1, CHAT.length - 1)].from : null
+  lines.forEach((el, i) => {
+    const p = easeOut((t - (CHAT_T0 + i * CHAT_STEP)) / 0.4)
+    el.style.display = p > 0 ? "flex" : "none"
+    el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 20}px)`
+  })
+  tagEls.forEach(({ el, at }) => {
+    const p = easeOut((t - at) / 0.35)
+    el.style.display = !done && p > 0 ? "inline-block" : "none"
+    el.style.opacity = p
+  })
+  allSaved.style.display = done ? "inline-block" : "none"
+  allSaved.style.opacity = easeOut((t - (CHAT_T0 + CHAT.length * CHAT_STEP + 0.4)) / 0.4)
+  const secs = Math.max(4, Math.round(4 + (t - 8.6) * 11))
+  $("callTime").textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`
+  $("liveLabel").textContent = done ? "Call ended" : "Live call · (512) 555-0148"
+  $("liveDot").style.background = done ? "rgba(255,255,255,.3)" : "#e5484d"
+  $("liveDot").style.opacity = done ? 1 : 0.55 + 0.45 * Math.abs(Math.sin(t * 3))
+  $("speaker").textContent = done ? "Ended" : speaking ? (speaker === "ai" ? "AI" : "Caller") : "Listening"
+  ;[...bars.children].forEach((b, i) => {
+    const h = speaking ? WAVE[i] * 2.4 * (0.45 + 0.55 * Math.abs(Math.sin(t * 9 + i * 0.7))) : 6
+    b.style.height = `${Math.max(6, h)}px`
+    b.style.background = speaking && speaker === "ai" ? "#3b82f6" : "rgba(255,255,255,.4)"
+  })
+
+  // Match: accept button turns on
+  const acc = t >= 18.6
+  $("accept").style.background = acc ? "#8b5cf6" : "transparent"
+  $("accept").style.borderColor = acc ? "#8b5cf6" : "rgba(255,255,255,.3)"
+
+  // Caption
+  const cap = $("caption")
+  const capText = st && st.cap ? st.cap : ""
+  if (cap.dataset.text !== capText) {
+    cap.dataset.text = capText
+    cap.innerHTML = capText.split(" ").map((w, i) => `<span class="w" data-ci="${i}">${w}</span>`).join(" ")
+  }
+  if (st) cap.querySelectorAll(".w").forEach((w) => appear(w, Math.min(easeOut((t - st.s - 0.5 - w.dataset.ci * 0.06) / 0.45), easeInOut((st.e - t) / 0.35)), 20, 12))
+
+  // Case file progress
+  const fileOn = t >= 8.6 && t < 35.2
+  $("file").style.opacity = fileOn ? Math.min(easeOut((t - 8.8) / 0.5), 1 - easeInOut((t - 34.9) / 0.3)) : 0
+  let doneCount = 0
+  STEPS.forEach((s, i) => {
+    const fin = t >= s.e - 0.25
+    if (fin) doneCount++
+    const active = t >= s.s && t < s.e - 0.25
+    dotEls[i].style.background = fin ? s.accent : active ? s.accent + "66" : "rgba(255,255,255,.12)"
+    dotEls[i].style.transform = fin ? `scaleY(${1 + 0.6 * Math.sin(clamp((t - s.e + 0.25) / 0.3) * Math.PI)})` : "none"
+  })
+  $("fileCount").textContent = `${doneCount}/${STEPS.length}`
+  const curStep = STEPS.find((s) => t >= s.s && t < s.e)
+  cur.innerHTML = curStep ? `<span style="color:${curStep.accent}">●</span>&nbsp; ${curStep.step}` : ""
+}
+
+window.fontsReady = document.fonts.ready.then(() => true)
+// Live preview when opened directly in a browser
+if (!navigator.webdriver) {
+  const t0 = performance.now()
+  const loop = () => { render(((performance.now() - t0) / 1000) % 45); requestAnimationFrame(loop) }
+  loop()
+}
+</script>
+</body>
+</html>
