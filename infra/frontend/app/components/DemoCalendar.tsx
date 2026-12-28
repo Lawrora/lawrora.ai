@@ -123,24 +123,24 @@ export default function DemoCalendar({ onSelect, selectedDate, selectedTime, ref
   return (
     <div className="space-y-5">
       {/* Calendar grid */}
-      <div className="rounded-2xl border border-[#0E0E2C]/10 bg-[#F8F7F2] p-5">
+      <div className="rounded-xl border border-black/10 bg-[#fafaf8] p-4 sm:p-5">
         <div className="flex items-center justify-between mb-5">
           <button
             type="button"
             onClick={prevMonth}
             disabled={isCurrentView}
-            className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[#0E0E2C]/8 transition-colors disabled:opacity-25 disabled:cursor-not-allowed"
+            className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#1a1a1a]/8 transition-colors disabled:opacity-25 disabled:cursor-not-allowed"
             aria-label="Previous month"
           >
             <ChevronLeft size={15} strokeWidth={2} />
           </button>
-          <span className="text-sm font-bold text-[#0E0E2C]">
+          <span className="text-[16px] font-semibold">
             {MONTHS[month]} {year}
           </span>
           <button
             type="button"
             onClick={nextMonth}
-            className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[#0E0E2C]/8 transition-colors"
+            className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#1a1a1a]/8 transition-colors"
             aria-label="Next month"
           >
             <ChevronRight size={15} strokeWidth={2} />
@@ -152,7 +152,7 @@ export default function DemoCalendar({ onSelect, selectedDate, selectedTime, ref
           {DAYS.map((d) => (
             <div
               key={d}
-              className="text-center text-[10px] font-semibold uppercase text-[#0E0E2C]/35 py-1"
+              className="text-center text-[12px] text-[#1a1a1a]/65 py-1"
             >
               {d}
             </div>
@@ -174,11 +174,11 @@ export default function DemoCalendar({ onSelect, selectedDate, selectedTime, ref
                 onClick={() => handleDay(day)}
                 disabled={past}
                 className={[
-                  "w-9 h-9 mx-auto rounded-xl text-xs font-medium transition-all duration-150 flex items-center justify-center",
-                  past ? "text-[#0E0E2C]/18 cursor-not-allowed" : "cursor-pointer",
-                  isSel ? "bg-[#0E0E2C] text-white" : "",
-                  !isSel && isToday ? "ring-1 ring-[#0E0E2C]/25 font-bold text-[#0E0E2C]" : "",
-                  !isSel && !past ? "hover:bg-[#0E0E2C]/10 text-[#0E0E2C]/80" : "",
+                  "w-10 h-10 mx-auto rounded-full text-[14px] font-medium transition-all duration-150 flex items-center justify-center",
+                  past ? "text-[#1a1a1a]/35 cursor-not-allowed" : "cursor-pointer",
+                  isSel ? "bg-[#1a1a1a] text-white" : "",
+                  !isSel && isToday ? "ring-1 ring-[#1a1a1a]/25 font-bold text-[#1a1a1a]" : "",
+                  !isSel && !past ? "hover:bg-[#1a1a1a]/10 text-[#1a1a1a]/80" : "",
                 ].filter(Boolean).join(" ")}
               >
                 {day}
@@ -192,8 +192,8 @@ export default function DemoCalendar({ onSelect, selectedDate, selectedTime, ref
       {selectedDate && slots.length > 0 && (
         <div className="animate-fade-in">
           <div className="flex items-center gap-2 mb-3">
-            <Clock size={13} strokeWidth={2} className="text-white/40" />
-            <span className="text-xs font-semibold text-white/50">
+            <Clock size={13} strokeWidth={2} className="text-[#1a1a1a]/65" />
+            <span className="text-[14px] font-medium text-[#1a1a1a]/75">
               {selectedDate.toLocaleDateString("en-US", {
                 weekday: "long", month: "long", day: "numeric",
               })}
@@ -203,7 +203,7 @@ export default function DemoCalendar({ onSelect, selectedDate, selectedTime, ref
                 : "Weekday, 9 AM to 7 PM"}
             </span>
           </div>
-          <div className="grid grid-cols-4 gap-2" aria-busy={loadingSlots}>
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4" aria-busy={loadingSlots}>
             {slots.map(({ label, start }) => {
               const taken = isTaken(start)
               const disabled = loadingSlots || taken
@@ -216,12 +216,12 @@ export default function DemoCalendar({ onSelect, selectedDate, selectedTime, ref
                   title={taken ? "Already booked" : undefined}
                   aria-label={taken ? `${label}, already booked` : label}
                   className={[
-                    "py-2.5 rounded-xl text-xs font-semibold border transition-all duration-150",
+                    "py-2.5 rounded-lg text-[14px] font-medium border transition-all duration-150",
                     taken
-                      ? "bg-white/5 border-white/10 text-white/30 line-through cursor-not-allowed"
+                      ? "bg-black/5 border-transparent text-[#1a1a1a]/45 line-through cursor-not-allowed"
                       : selectedTime === label
-                        ? "bg-[#0E0E2C] text-white border-[#0E0E2C]"
-                        : "bg-white border-[#0E0E2C]/12 text-[#0E0E2C]/65 hover:border-[#0E0E2C]/35 hover:text-[#0E0E2C]",
+                        ? "bg-[#1a1a1a] text-white border-[#1a1a1a]"
+                        : "bg-white border-black/20 text-[#1a1a1a] hover:border-[#1a1a1a]",
                     loadingSlots ? "opacity-50 cursor-wait" : "",
                   ].join(" ")}
                 >
@@ -231,16 +231,16 @@ export default function DemoCalendar({ onSelect, selectedDate, selectedTime, ref
             })}
           </div>
           {loadingSlots && (
-            <p className="text-[11px] text-white/40 mt-2">Checking availability…</p>
+            <p className="text-[14px] text-[#1a1a1a]/65 mt-2">Checking availability…</p>
           )}
           {allTaken && (
-            <p className="text-xs text-white/50 mt-3">This day is fully booked. Please pick another date.</p>
+            <p className="text-[14px] text-[#1a1a1a]/75 mt-3">This day is fully booked. Please pick another date.</p>
           )}
         </div>
       )}
 
       {selectedDate && slots.length === 0 && (
-        <p className="text-xs text-white/40 text-center py-4">
+        <p className="text-[14px] text-[#1a1a1a]/75 text-center py-4">
           No slots left today. The earliest booking is 2 hours from now, so please pick another date.
         </p>
       )}

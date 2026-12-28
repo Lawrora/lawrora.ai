@@ -85,7 +85,7 @@ export default function DemoForm() {
         disabled={status === "loading"}
         className="w-full rounded-xl bg-[#0E0E2C] py-3.5 text-sm font-semibold text-white hover:bg-[#0E0E2C]/85 transition-colors disabled:opacity-60"
       >
-        {status === "loading" ? "Sending..." : "Book my demo"}
+        {status === "loading" ? "Sending..." : "Request my demo"}
       </button>
       <p className="text-center text-xs text-[#0E0E2C]/35">No commitment. No credit card. Just 30 minutes.</p>
     </form>
