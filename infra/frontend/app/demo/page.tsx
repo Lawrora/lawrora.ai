@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { Clock, FileText, PhoneIncoming, ShieldCheck, UserCheck } from "lucide-react"
-import Header from "../components/Header"
+import SiteNav from "../components/SiteNav"
 import Footer from "../components/Footer"
 import DemoPageForm from "../components/DemoPageForm"
 
@@ -21,7 +21,7 @@ const agenda = [
 export default function DemoPage() {
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white">
-      <Header />
+      <SiteNav />
 
       <section className="px-3 pt-18 pb-5 md:px-5" aria-labelledby="demo-heading">
         <div className="rounded-4xl bg-linear-to-b from-[#b9b9b9] via-[#d6d6d6] to-[#f2f2f2] text-black">

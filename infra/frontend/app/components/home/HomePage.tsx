@@ -1,96 +1,50 @@
 "use client"
 
-import { useEffect, useLayoutEffect, useRef, useState, type ComponentType, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import {
-  ArrowRight,
-  Brain,
-  CalendarDays,
-  Check,
-  ChevronRight,
-  FilePen,
-  FolderOpen,
-  Pause,
-  Phone,
-  Play,
-  Receipt,
-  Scale,
-  Search,
-} from "lucide-react"
+import { ArrowRight, Brain, CalendarDays, ChevronRight, FilePen, FolderOpen, Phone, Receipt, Scale, Search } from "lucide-react"
+import SiteNav from "../SiteNav"
+import FinalCTA from "./FinalCTA"
+import Reveal from "./Reveal"
+import { BILLS_TOTAL, BILL_TIMES, BillRows, LetterText, PauseButton, SceneCard, TINT, usd, useSeen, useSteps } from "./scenes"
+import SiteFooter from "./SiteFooter"
 import "./home.css"
-
-/* ═══════════════════════════════════════════════════════════
-   Utility: reveal on scroll
-   ═══════════════════════════════════════════════════════════ */
-
-function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisible(true); io.disconnect() } }, { threshold: 0.15 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-  return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"} ${className}`}
-    >
-      {children}
-    </div>
-  )
-}
 
 /* ═══════════════════════════════════════════════════════════
    Data
    ═══════════════════════════════════════════════════════════ */
-
-const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`
-
-const BILLS = [
-  { name: "Urgent care", amount: 420 },
-  { name: "Neck MRI", amount: 2800 },
-  { name: "Physical therapy, 14 visits", amount: 6200 },
-]
-const BILLS_TOTAL = usd(BILLS.reduce((sum, b) => sum + b.amount, 0))
-
-/* One color per source, so the finished letter shows where each fact came from. */
-const TINT = { call: "#f6e3b4", facts: "#f1cfdc", bills: "#cddcf3", research: "#cfe6d3" }
 
 const CASE_STEPS = [
   {
     when: "Saturday, 2:14 AM",
     label: "Client conversation",
     detail: "Maria calls after a crash. Lawrora answers, asks what your intake team would ask, and saves every answer. Nobody at your firm has to wake up.",
-    tab: "Call", summary: "Transcript saved", source: "the call", tint: TINT.call,
+    tab: "Call", summary: "Transcript saved", tint: TINT.call,
   },
   {
     when: "Seconds later",
     label: "Case information",
     detail: "Her answers become a file. Lawrora checks the time limit for filing, matches her to Priya, and texts Priya right away. Priya accepts the case.",
-    tab: "Case facts", summary: "Matched to Priya Sharma", source: "the case facts", tint: TINT.facts,
+    tab: "Case facts", summary: "Matched to Priya Sharma", tint: TINT.facts,
   },
   {
     when: "Over the next few weeks",
     label: "Document review",
     detail: "Bills and records go into the same file as Maria gets treatment. Priya confirms each amount, and the total updates itself.",
-    tab: "Bills and records", summary: `${BILLS_TOTAL} confirmed`, source: "the bills", tint: TINT.bills,
+    tab: "Bills and records", summary: `${BILLS_TOTAL} confirmed`, tint: TINT.bills,
   },
   {
     when: "Already in the file",
     label: "Legal research",
     detail: "Lawrora looks for court opinions that resemble Maria’s crash and saves them with their citations. Priya reads them and decides which ones help.",
-    tab: "Research", summary: "3 opinions to review", source: "the research", tint: TINT.research,
+    tab: "Research", summary: "3 opinions to review", tint: TINT.research,
   },
   {
     when: "Time to write the demand",
     label: "Attorney review",
     detail: "The letter starts as a draft built from everything above it. Priya edits, approves and sends it. She never retypes a fact.",
-    tab: "Demand letter", summary: "Draft ready for Priya", source: "", tint: "#1a1a1a",
+    tab: "Demand letter", summary: "Draft ready for Priya", tint: "#1a1a1a",
   },
 ]
 
@@ -135,7 +89,7 @@ export default function HomePage() {
     <main className="min-h-screen bg-[#fafaf8] text-[#1a1a1a] overflow-x-clip" style={{ colorScheme: "light" }}>
 
       {/* ── Nav ──────────────────────────────────────────── */}
-      <Nav />
+      <SiteNav overlay />
 
       {/* ── 1. Hero ──────────────────────────────────────── */}
       <HeroSection />
@@ -164,50 +118,6 @@ export default function HomePage() {
       {/* ── Footer ───────────────────────────────────────── */}
       <SiteFooter />
     </main>
-  )
-}
-
-/* ═══════════════════════════════════════════════════════════
-   Nav
-   ═══════════════════════════════════════════════════════════ */
-
-const NAV_LOOK = {
-  clear: "border-transparent text-white",
-  dark: "border-white/10 bg-[#0d0e0d]/90 text-white backdrop-blur-xl",
-  light: "border-black/5 bg-[#fafaf8]/90 backdrop-blur-xl",
-}
-
-function Nav() {
-  const [look, setLook] = useState<keyof typeof NAV_LOOK>("clear")
-  useEffect(() => {
-    const update = () => {
-      const light = document.getElementById("solution")
-      if (light && light.getBoundingClientRect().top < 64) setLook("light")
-      else setLook(window.scrollY > 16 ? "dark" : "clear")
-    }
-    update()
-    window.addEventListener("scroll", update, { passive: true })
-    return () => window.removeEventListener("scroll", update)
-  }, [])
-  return (
-    <header className={`fixed top-0 z-50 w-full border-b px-6 transition-colors duration-300 ${NAV_LOOK[look]}`}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between py-4">
-        <Link href="/" className="flex items-center gap-2">
-          <Scale size={22} strokeWidth={1.8} />
-          <span className="font-serif text-xl tracking-tight">Lawrora</span>
-        </Link>
-        <div className="hidden md:flex items-center gap-8 text-[14px] font-medium">
-          <Link href="/products" className="opacity-80 hover:opacity-100 transition-opacity">Platform</Link>
-          <Link href="/services" className="opacity-80 hover:opacity-100 transition-opacity">Services</Link>
-        </div>
-        <Link
-          href="/demo"
-          className={`rounded-full px-5 py-2 text-[13px] font-semibold transition-colors ${look === "light" ? "bg-[#1a1a1a] text-white hover:bg-[#333]" : "bg-white text-[#1a1a1a] hover:bg-white/90"}`}
-        >
-          Request a demo
-        </Link>
-      </div>
-    </header>
   )
 }
 
@@ -617,48 +527,6 @@ function FragmentedToConnected() {
    4. Capabilities: four looping scenes from Maria's case
    ═══════════════════════════════════════════════════════════ */
 
-function useSeen(threshold: number) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [seen, setSeen] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect() } }, { threshold })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [threshold])
-  return { ref, seen }
-}
-
-type Playback = "idle" | "loop" | "once" | "done"
-const LOOP_HOLD = 4500
-const LOOP_RESET = 700
-
-/* Counts through `times` (ms). Pass a constant array: a new one restarts the scene. */
-function useSteps(play: Playback, times: number[]) {
-  const [step, setStep] = useState(0)
-  useEffect(() => {
-    if (play === "idle") return
-    const end = times.length
-    let timers: ReturnType<typeof setTimeout>[] = []
-    const at = (ms: number, fn: () => void) => { timers.push(setTimeout(fn, ms)) }
-    const run = () => {
-      timers = []
-      at(0, () => setStep(0))
-      times.forEach((t, i) => at(t, () => setStep(i + 1)))
-      if (play === "loop") {
-        const stop = times[end - 1] + LOOP_HOLD
-        at(stop, () => setStep(0))
-        at(stop + LOOP_RESET, run)
-      }
-    }
-    if (play === "done" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) at(0, () => setStep(end))
-    else run()
-    return () => timers.forEach(clearTimeout)
-  }, [play, times])
-  return step
-}
-
 function CapabilitiesSection() {
   const [paused, setPaused] = useState(false)
   return (
@@ -671,277 +539,17 @@ function CapabilitiesSection() {
           <h2 className="mt-5 font-semibold text-[clamp(1.7rem,3.5vw,2.8rem)] leading-[1.1] tracking-[-0.035em]">
             Four jobs your team<br />stops doing by hand.
           </h2>
-          <button
-            type="button"
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? "Play animations" : "Pause animations"}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/15 transition-colors hover:bg-black/5 motion-reduce:hidden"
-          >
-            {paused ? <Play size={16} /> : <Pause size={16} />}
-          </button>
+          <PauseButton paused={paused} onToggle={() => setPaused((p) => !p)} />
         </Reveal>
 
         <div className="mt-14 grid grid-cols-1 gap-x-6 gap-y-14 lg:grid-cols-5">
-          <Capability paused={paused} scene={IntakeScene} className="lg:col-span-3" tint={TINT.call} title="Taking the call" desc="Lawrora answers calls and texts day and night, and turns what people say into case facts." />
-          <Capability paused={paused} scene={BillsScene} className="lg:col-span-2" tint={TINT.bills} title="Adding up the bills" desc="Every bill and record is filed to the case. You confirm the amounts, and the total stays current." />
-          <Capability paused={paused} scene={ResearchScene} className="lg:col-span-2" tint={TINT.research} title="Finding similar cases" desc="Ask a question about the case and get an answer with its sources, ready for you to check." />
-          <Capability paused={paused} scene={RecordScene} className="lg:col-span-3" tint={TINT.facts} title="Retyping client details" desc="Details live in one case record. Every document you create starts from it." />
+          <SceneCard paused={paused} scene="lead" className="lg:col-span-3" title="Taking the call" desc="Lawrora answers calls and texts day and night, and turns what people say into case facts." />
+          <SceneCard paused={paused} scene="bills" className="lg:col-span-2" title="Adding up the bills" desc="Every bill and record is filed to the case. You confirm the amounts, and the total stays current." />
+          <SceneCard paused={paused} scene="counsel" className="lg:col-span-2" title="Finding similar cases" desc="Ask a question about the case and get an answer with its sources, ready for you to check." />
+          <SceneCard paused={paused} scene="record" className="lg:col-span-3" title="Retyping client details" desc="Details live in one case record. Every document you create starts from it." />
         </div>
       </div>
     </section>
-  )
-}
-
-function Capability({ title, desc, tint, className, paused, scene: Scene }: {
-  title: string; desc: string; tint: string; className: string; paused: boolean; scene: ComponentType<{ play: Playback }>
-}) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [inView, setInView] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.4 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-  return (
-    <div className={`flex min-w-0 flex-col ${className}`}>
-      <div ref={ref} data-scene className="flex flex-1 flex-col justify-center rounded-2xl p-5 sm:p-8 lg:min-h-[23rem]" style={{ backgroundColor: tint }}>
-        <Scene play={paused ? "done" : inView ? "loop" : "idle"} />
-      </div>
-      <h3 className="mt-6 text-[20px] font-semibold tracking-tight">{title}</h3>
-      <p className="mt-2 max-w-md text-[15px] leading-relaxed text-[#1a1a1a]/70">{desc}</p>
-    </div>
-  )
-}
-
-function Mark({ on, delay = 0, color, from, children }: { on: boolean; delay?: number; color: string; from?: string; children: ReactNode }) {
-  return (
-    <span
-      data-from={from}
-      className={`t-mark ${on ? "is-on" : ""}`}
-      style={{ backgroundImage: `linear-gradient(${color}, ${color})`, transitionDelay: on ? `${delay}ms` : "0ms" }}
-    >
-      {children}
-    </span>
-  )
-}
-
-/* A value that travels from the element marked data-from={from} to its own place. */
-function Fly({ show, from, delay = 0, className = "", children }: { show: boolean; from: string; delay?: number; className?: string; children: ReactNode }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  useLayoutEffect(() => {
-    const el = ref.current
-    const start = el?.closest("[data-scene]")?.querySelector(`[data-from="${from}"]`)
-    if (!show || !el || !start || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const a = start.getBoundingClientRect()
-    const b = el.getBoundingClientRect()
-    const flight = el.animate(
-      [
-        { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)`, opacity: 0 },
-        { opacity: 1, offset: 0.15 },
-        { transform: "none", opacity: 1 },
-      ],
-      { duration: 850, delay, easing: "cubic-bezier(0.5, 0, 0.15, 1)", fill: "backwards" },
-    )
-    return () => flight.cancel()
-  }, [show, from, delay])
-  return (
-    <span ref={ref} className={`relative z-10 inline-block ${show ? "" : "opacity-0 transition-opacity duration-300"} ${className}`}>
-      {children}
-    </span>
-  )
-}
-
-/* Text that arrives a word at a time without moving the layout. */
-function Words({ text, on, gap = 70 }: { text: string; on: boolean; gap?: number }) {
-  return text.split(" ").map((w, i) => (
-    <span key={i} className={`transition-opacity duration-200 ${on ? "" : "opacity-0"}`} style={{ transitionDelay: on ? `${i * gap}ms` : "0ms" }}>
-      {w + " "}
-    </span>
-  ))
-}
-
-/* What Maria says, in order. `fact` points at the field that phrase fills. */
-const SPOKEN: { text: string; after: string; fact?: number }[] = [
-  { text: "“I was", after: " " },
-  { text: "rear-ended", after: " ", fact: 0 },
-  { text: "on", after: " " },
-  { text: "I-35", after: " ", fact: 1 },
-  { text: "on", after: " " },
-  { text: "Tuesday", after: ", ", fact: 2 },
-  { text: "and", after: " " },
-  { text: "my neck", after: " ", fact: 3 },
-  { text: "really hurts.”", after: "" },
-]
-const SPOKEN_TIMES = [500, 900, 1700, 2000, 2800, 3100, 3900, 4200, 4900]
-const HEARD = [
-  ["What happened", "Rear-end crash"],
-  ["Where", "I-35"],
-  ["Date of loss", "Mar 3, 2026"],
-  ["Injury", "Neck"],
-]
-
-function IntakeScene({ play }: { play: Playback }) {
-  const step = useSteps(play, SPOKEN_TIMES)
-  const talking = step > 0 && step < SPOKEN.length
-  return (
-    <div>
-      <p className="flex items-center gap-3 text-[13px] font-semibold">
-        Maria, on the phone at 2:14 AM
-        <span aria-hidden="true" className="flex h-4 items-center gap-[3px]">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <span key={i} className={`t-wave ${talking ? "is-on" : ""} h-full w-[3px] rounded-full bg-[#1a1a1a]`} style={{ animationDelay: `${i * -170}ms` }} />
-          ))}
-        </span>
-      </p>
-      <p className="mt-3 text-[clamp(1.35rem,2.4vw,1.8rem)] font-medium leading-[1.4] tracking-[-0.02em]">
-        {SPOKEN.map((s, i) => {
-          const said = step > i
-          return (
-            <span key={i} className={`transition-opacity duration-300 ${said ? "" : "opacity-20"}`}>
-              {s.fact === undefined ? s.text : <Mark on={said} color="#fff" from={`heard-${s.fact}`}>{s.text}</Mark>}
-              {s.after}
-            </span>
-          )
-        })}
-      </p>
-      <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 rounded-xl bg-white p-5 sm:grid-cols-4">
-        {HEARD.map(([label, value], i) => (
-          <div key={label}>
-            <dt className="text-[12px] text-[#1a1a1a]/65">{label}</dt>
-            <dd className="mt-1 text-[14px] font-semibold">
-              <Fly show={step > SPOKEN.findIndex((s) => s.fact === i)} from={`heard-${i}`} delay={350}>{value}</Fly>
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  )
-}
-
-const BILL_TIMES = [600, 1700, 2800]
-
-function BillsScene({ play }: { play: Playback }) {
-  const count = useSteps(play, BILL_TIMES)
-  return (
-    <div className="rounded-xl bg-white p-5">
-      <BillRows count={count} />
-    </div>
-  )
-}
-
-function useCountUp(target: number) {
-  const [value, setValue] = useState(target)
-  const shown = useRef(target)
-  useEffect(() => {
-    const from = shown.current
-    const instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    const start = performance.now()
-    let frame = requestAnimationFrame(function tick(now) {
-      const t = instant ? 1 : Math.min(1, Math.max(0, (now - start) / 700))
-      shown.current = from + (target - from) * (1 - (1 - t) ** 3)
-      setValue(shown.current)
-      if (t < 1) frame = requestAnimationFrame(tick)
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [target])
-  return value
-}
-
-function BillRows({ count }: { count: number }) {
-  const total = useCountUp(BILLS.slice(0, count).reduce((sum, b) => sum + b.amount, 0))
-  return (
-    <>
-      <ul>
-        {BILLS.map((b, i) => {
-          const on = i < count
-          return (
-            <li key={b.name} className="border-b border-black/10 text-[14px]">
-              <div className={`flex items-center gap-3 py-3 transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none ${on ? "" : "-translate-y-4 opacity-0"}`}>
-                <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#17472a] text-white transition-transform duration-300 ${on ? "scale-100 delay-[400ms]" : "scale-0"}`}>
-                  <Check size={12} strokeWidth={3} />
-                </span>
-                <span className="flex-1">{b.name}</span>
-                <span className="tabular-nums">{usd(b.amount)}</span>
-              </div>
-            </li>
-          )
-        })}
-      </ul>
-      <p className="flex items-baseline justify-between pt-4">
-        <span className="text-[14px]">Confirmed so far</span>
-        <span className="text-[24px] font-semibold tracking-tight tabular-nums">{usd(total)}</span>
-      </p>
-    </>
-  )
-}
-
-/* 1 question, 2 searching, 3 answer, 4 highlight, 5 source */
-const RESEARCH_TIMES = [400, 1700, 3200, 4500, 5200]
-
-function ResearchScene({ play }: { play: Playback }) {
-  const step = useSteps(play, RESEARCH_TIMES)
-  const rise = (on: boolean) => `transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none ${on ? "" : "translate-y-3 opacity-0"}`
-  return (
-    <div className="space-y-3 text-[14px] leading-relaxed">
-      <p className={`ml-6 rounded-xl bg-[#1a1a1a] px-4 py-3 text-white ${rise(step >= 1)}`}>
-        <Words text="Can a neck strain claim hold up without a fracture?" on={step >= 1} gap={90} />
-      </p>
-      <div className={`relative rounded-xl bg-white p-4 ${rise(step >= 2)}`}>
-        <span aria-hidden="true" className={`absolute left-4 top-6 flex gap-1.5 transition-opacity duration-200 ${step === 2 ? "" : "opacity-0"}`}>
-          {[0, 1, 2].map((i) => <span key={i} className="t-dot h-2 w-2 rounded-full bg-[#1a1a1a]" style={{ animationDelay: `${i * 160}ms` }} />)}
-        </span>
-        <p>
-          <Words text="Courts have allowed recovery where" on={step >= 3} />
-          <Mark on={step >= 4} color={TINT.research}>
-            <span className={`transition-opacity duration-300 ${step >= 3 ? "delay-[350ms]" : "opacity-0"}`}>treatment began soon after the crash</span>
-          </Mark>
-          <span className={`transition-opacity duration-300 ${step >= 3 ? "delay-[350ms]" : "opacity-0"}`}>.</span>
-        </p>
-        <p className={`mt-3 border-t border-black/10 pt-3 text-[13px] ${rise(step >= 5)}`}>
-          <span className="font-semibold">Source</span> Sample opinion, Texas appeals court
-        </p>
-      </div>
-      <p className="text-[12px] text-[#1a1a1a]/75">Illustrative example, not legal authority.</p>
-    </div>
-  )
-}
-
-const FILLED = ["Retainer", "Demand letter", "Settlement statement", "Invoice"]
-/* 1 name typed, 2 lines drawn, 3 to 6 the name reaches each document */
-const RECORD_TIMES = [400, 1300, 1900, 2350, 2800, 3250]
-
-function RecordScene({ play }: { play: Playback }) {
-  const step = useSteps(play, RECORD_TIMES)
-  const line = step >= 2 ? "is-on" : ""
-  return (
-    <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1.25fr)] sm:gap-0">
-      <div className="rounded-xl bg-[#1a1a1a] p-5 text-white">
-        <p className="text-[12px] text-white/70">Case record</p>
-        <p className="mt-2 text-[20px] font-semibold tracking-tight">
-          <span data-from="record" className={`t-type ${step >= 1 ? "is-on" : ""}`}>Maria Alvarez</span>
-        </p>
-        <p className={`mt-5 text-[13px] text-white/75 transition-opacity duration-500 ${step >= 2 ? "" : "opacity-0"}`}>Typed once</p>
-      </div>
-      <span aria-hidden="true" className="relative hidden h-full sm:block">
-        <span className={`t-grow ${line} absolute left-0 top-1/2 h-px w-1/2 bg-[#1a1a1a]`} style={{ animationDuration: "0.25s" }} />
-        <span className={`absolute bottom-[12.5%] left-1/2 top-[12.5%] w-px bg-[#1a1a1a] transition-transform duration-300 ${line ? "scale-y-100 delay-200" : "scale-y-0"}`} />
-        {FILLED.map((f, i) => (
-          <span key={f} className={`t-grow ${step >= i + 3 ? "is-on" : ""} absolute left-1/2 h-px w-1/2 bg-[#1a1a1a]`} style={{ top: `${12.5 + i * 25}%`, animationDuration: "0.3s" }} />
-        ))}
-      </span>
-      <ul className="grid grid-rows-4">
-        {FILLED.map((f, i) => (
-          <li key={f} className="py-1.5">
-            <div className="flex items-center justify-between gap-3 rounded-lg bg-white px-4 py-3 text-[14px]">
-              <span className="font-semibold">{f}</span>
-              <Fly show={step >= i + 3} from="record" className="text-[13px] text-[#1a1a1a]/75">Maria Alvarez</Fly>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
   )
 }
 
@@ -1089,23 +697,7 @@ function StageDetail({ step, on }: { step: number; on: boolean }) {
         </ul>
       )
     default:
-      return (
-        <div>
-          <p className="font-serif text-[19px] leading-[1.6]">
-            On <Mark on={on} delay={300} color={TINT.facts}>March 3, 2026</Mark>, Maria Alvarez was{" "}
-            <Mark on={on} delay={700} color={TINT.call}>rear-ended on I-35</Mark>. Her treatment to date totals{" "}
-            <Mark on={on} delay={1100} color={TINT.bills}>{BILLS_TOTAL}</Mark>. Texas courts have{" "}
-            <Mark on={on} delay={1500} color={TINT.research}>allowed recovery on similar facts</Mark>.
-          </p>
-          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[12px] text-[#1a1a1a]/75">
-            {CASE_STEPS.slice(0, 4).map((s) => (
-              <li key={s.tab} className="flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-sm" style={{ backgroundColor: s.tint }} />From {s.source}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )
+      return <LetterText on={on} />
   }
 }
 
@@ -1352,76 +944,5 @@ function SignOffDemo() {
         </div>
       </div>
     </div>
-  )
-}
-
-/* ═══════════════════════════════════════════════════════════
-   8. Final conversion
-   ═══════════════════════════════════════════════════════════ */
-
-function FinalCTA() {
-  return (
-    <section className="relative overflow-hidden bg-[#e9e3d6] md:flex md:min-h-[88svh] md:items-center">
-      <div className="relative aspect-[4/3] md:absolute md:inset-0 md:aspect-auto">
-        <Image src="/home/day.webp" alt="The same office in daylight. An attorney reads a case folder beside the quiet phone." fill sizes="100vw" className="object-cover object-[82%_60%] md:object-[60%_50%]" />
-        <div aria-hidden="true" className="absolute inset-0 hidden md:block md:bg-[linear-gradient(90deg,rgba(240,235,224,0.94)_0%,rgba(240,235,224,0.82)_38%,rgba(240,235,224,0)_62%)]" />
-      </div>
-      <div className="relative mx-auto w-full max-w-7xl px-6 py-16 md:py-32">
-        <Reveal className="max-w-lg">
-          <h2 className="font-semibold text-[clamp(1.9rem,4.2vw,3.4rem)] leading-[1.07] tracking-[-0.035em]">
-            See your firm&rsquo;s workflow in one place.
-          </h2>
-          <p className="mt-6 max-w-md text-[17px] leading-relaxed text-[#1a1a1a]/80">
-            Bring your practice areas. We&rsquo;ll show you intake, matching, case management and demand drafting working together.
-          </p>
-          <Link
-            href="/demo"
-            className="group mt-9 inline-flex items-center gap-2 rounded-full bg-[#1a1a1a] px-8 py-4 text-[16px] font-semibold text-white transition-colors hover:bg-[#333]"
-          >
-            Request a demo
-            <ArrowRight size={16} strokeWidth={2.2} className="transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </Reveal>
-      </div>
-    </section>
-  )
-}
-
-/* ═══════════════════════════════════════════════════════════
-   Footer
-   ═══════════════════════════════════════════════════════════ */
-
-function SiteFooter() {
-  return (
-    <footer className="bg-[#fafaf8] border-t border-black/[0.06] px-6 py-12">
-      <div className="mx-auto max-w-5xl flex flex-col md:flex-row items-start justify-between gap-8">
-        <div>
-          <Link href="/" className="flex items-center gap-2">
-            <Scale size={18} strokeWidth={1.8} />
-            <span className="font-serif text-[16px] tracking-tight">Lawrora</span>
-          </Link>
-          <p className="mt-2 text-[12px] text-[#1a1a1a]/60 max-w-xs leading-relaxed">
-            Law firm automation. Not a law firm. All outputs require attorney review.
-          </p>
-        </div>
-        <div className="flex gap-12 text-[13px]">
-          <div className="space-y-2">
-            <p className="text-[10px] uppercase tracking-[0.15em] text-[#1a1a1a]/60 font-semibold">Platform</p>
-            {["Intake", "Research", "Documents", "Case management"].map((l) => (
-              <Link key={l} href="/products" className="block text-[#1a1a1a]/65 hover:text-[#1a1a1a] transition-colors">{l}</Link>
-            ))}
-            <Link href="/services" className="block text-[#1a1a1a]/65 hover:text-[#1a1a1a] transition-colors">Services</Link>
-          </div>
-          <div className="space-y-2">
-            <p className="text-[10px] uppercase tracking-[0.15em] text-[#1a1a1a]/60 font-semibold">Legal</p>
-            <Link href="/privacy" className="block text-[#1a1a1a]/65 hover:text-[#1a1a1a] transition-colors">Privacy</Link>
-            <Link href="/terms" className="block text-[#1a1a1a]/65 hover:text-[#1a1a1a] transition-colors">Terms</Link>
-          </div>
-        </div>
-      </div>
-      <div className="mx-auto max-w-5xl mt-10 pt-6 border-t border-black/[0.06] text-[11px] text-[#1a1a1a]/60">
-        © {new Date().getFullYear()} Lawrora Technologies, Inc.
-      </div>
-    </footer>
   )
 }

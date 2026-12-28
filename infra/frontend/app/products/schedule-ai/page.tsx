@@ -1,10 +1,9 @@
-import Header from "../../components/Header"
-import Footer from "../../components/Footer"
+import SiteNav from "../../components/SiteNav"
+import FinalCTA from "../../components/home/FinalCTA"
+import SiteFooter from "../../components/home/SiteFooter"
 import ProductHero from "../../components/ProductHero"
 import ProductStory from "../../components/ProductStory"
 import { SCHEDULE_AI } from "../../components/productStories"
-import { CalendarCheck } from "lucide-react"
-import { ScheduleAIDemo } from "../../components/ProductDemos"
 
 const features = [
   { title: "Filing deadline tracking", desc: "Automatically identifies and tracks every deadline associated with a matter, from statutes of limitations to court-ordered dates." },
@@ -17,21 +16,20 @@ const features = [
 
 export default function ScheduleAI() {
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white">
-      <Header />
+    <main className="min-h-screen overflow-x-clip bg-[#fafaf8] text-[#1a1a1a]" style={{ colorScheme: "light" }}>
+      <SiteNav />
 
       <ProductHero
-        category="Scheduling"
         name="Schedule AI"
-        icon={<CalendarCheck size={20} strokeWidth={2} />}
         tagline="Every deadline tracked. Every calendar managed."
         desc="Schedule AI monitors filing deadlines, manages attorney calendars, logs time entries, and alerts the team before anything slips, all without manual input."
-        demo={<ScheduleAIDemo />}
+        scene="schedule"
       />
 
       <ProductStory story={SCHEDULE_AI} features={features} />
 
-      <Footer />
+      <FinalCTA title={SCHEDULE_AI.ctaTitle} />
+      <SiteFooter />
     </main>
   )
 }

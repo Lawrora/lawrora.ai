@@ -1,10 +1,9 @@
-import Header from "../../components/Header"
-import Footer from "../../components/Footer"
+import SiteNav from "../../components/SiteNav"
+import FinalCTA from "../../components/home/FinalCTA"
+import SiteFooter from "../../components/home/SiteFooter"
 import ProductHero from "../../components/ProductHero"
 import ProductStory from "../../components/ProductStory"
 import { COUNSEL_AI } from "../../components/productStories"
-import { BookOpen } from "lucide-react"
-import { CounselAIDemo } from "../../components/ProductDemos"
 
 const features = [
   { title: "Case law and statute search", desc: "Searches across federal and state case law, statutes, and regulations in seconds. Every result is jurisdiction-aware." },
@@ -17,21 +16,20 @@ const features = [
 
 export default function CounselAI() {
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white">
-      <Header />
+    <main className="min-h-screen overflow-x-clip bg-[#fafaf8] text-[#1a1a1a]" style={{ colorScheme: "light" }}>
+      <SiteNav />
 
       <ProductHero
-        category="Lawyer Intelligence"
         name="Counsel AI"
-        icon={<BookOpen size={20} strokeWidth={2} />}
         tagline="Research, strategy, and guidance. Inside every matter."
         desc="Counsel AI gives attorneys instant access to relevant precedents, statutes, and strategic next steps the moment they open a case, without leaving the platform."
-        demo={<CounselAIDemo />}
+        scene="counsel"
       />
 
       <ProductStory story={COUNSEL_AI} features={features} />
 
-      <Footer />
+      <FinalCTA title={COUNSEL_AI.ctaTitle} />
+      <SiteFooter />
     </main>
   )
 }

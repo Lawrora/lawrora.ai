@@ -8,11 +8,11 @@ import {
   ScoreVisual, SearchVisual,
 } from "./StoryVisuals"
 
-// What each product page explains under its hero. Accents match the case-file colours.
+// What each product page explains under its hero. Accents are darker versions of each product's scene colour.
 
 export const LEAD_AI: Story = {
   name: "Lead AI",
-  accent: "#3b82f6",
+  accent: "#8a6414",
   howTitle: <>How Lead AI <em>works.</em></>,
   steps: [
     {
@@ -56,7 +56,7 @@ export const LEAD_AI: Story = {
 
 export const MATCH_AI: Story = {
   name: "Match AI",
-  accent: "#8b5cf6",
+  accent: "#a3446a",
   howTitle: <>How Match AI <em>works.</em></>,
   steps: [
     {
@@ -84,7 +84,7 @@ export const MATCH_AI: Story = {
   ],
   with: [
     "Assigned the moment the lead is qualified",
-    "Matched on licence, availability and track record",
+    "Matched on license, availability and track record",
     "A clear rule you can explain, not a black box",
     "The lawyer is notified within seconds",
   ],
@@ -100,7 +100,7 @@ export const MATCH_AI: Story = {
 
 export const DRAFT_AI: Story = {
   name: "Draft AI",
-  accent: "#f97316",
+  accent: "#3f66a8",
   howTitle: <>How Draft AI <em>works.</em></>,
   steps: [
     {
@@ -144,7 +144,7 @@ export const DRAFT_AI: Story = {
 
 export const COUNSEL_AI: Story = {
   name: "Counsel AI",
-  accent: "#eab308",
+  accent: "#2c7547",
   howTitle: <>How Counsel AI <em>works.</em></>,
   steps: [
     {
@@ -188,7 +188,7 @@ export const COUNSEL_AI: Story = {
 
 export const SCHEDULE_AI: Story = {
   name: "Schedule AI",
-  accent: "#22c55e",
+  accent: "#a6562a",
   howTitle: <>How Schedule AI <em>works.</em></>,
   steps: [
     {

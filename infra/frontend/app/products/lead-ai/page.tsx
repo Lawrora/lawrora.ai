@@ -1,10 +1,9 @@
-import Header from "../../components/Header"
-import Footer from "../../components/Footer"
+import SiteNav from "../../components/SiteNav"
+import FinalCTA from "../../components/home/FinalCTA"
+import SiteFooter from "../../components/home/SiteFooter"
 import ProductHero from "../../components/ProductHero"
 import ProductStory from "../../components/ProductStory"
 import { LEAD_AI } from "../../components/productStories"
-import { Phone } from "lucide-react"
-import { LeadAIDemo } from "../../components/ProductDemos"
 
 const features = [
   { title: "24/7 multi-channel capture", desc: "Catches every inbound from phone calls, SMS, and web forms around the clock so no prospect ever falls through." },
@@ -17,21 +16,20 @@ const features = [
 
 export default function LeadAI() {
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white">
-      <Header />
+    <main className="min-h-screen overflow-x-clip bg-[#fafaf8] text-[#1a1a1a]" style={{ colorScheme: "light" }}>
+      <SiteNav />
 
       <ProductHero
-        category="Lead Management"
         name="Lead AI"
-        icon={<Phone size={20} strokeWidth={2} />}
         tagline="Never miss a lead. Route every one."
         desc="Lead AI captures inbound interest across call, text, and web 24/7, qualifies every prospect with a real-time AI conversation, and routes the right leads to the right attorneys automatically."
-        demo={<LeadAIDemo />}
+        scene="lead"
       />
 
       <ProductStory story={LEAD_AI} features={features} />
 
-      <Footer />
+      <FinalCTA title={LEAD_AI.ctaTitle} />
+      <SiteFooter />
     </main>
   )
 }

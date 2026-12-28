@@ -1,10 +1,9 @@
-import Header from "../../components/Header"
-import Footer from "../../components/Footer"
+import SiteNav from "../../components/SiteNav"
+import FinalCTA from "../../components/home/FinalCTA"
+import SiteFooter from "../../components/home/SiteFooter"
 import ProductHero from "../../components/ProductHero"
 import ProductStory from "../../components/ProductStory"
 import { MATCH_AI } from "../../components/productStories"
-import { UserCheck } from "lucide-react"
-import { MatchAIDemo } from "../../components/ProductDemos"
 
 const features = [
   { title: "Practice area matching", desc: "Matches each qualified lead to attorneys who specialise in the relevant area of law, from personal injury to real estate." },
@@ -17,21 +16,20 @@ const features = [
 
 export default function MatchAI() {
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white">
-      <Header />
+    <main className="min-h-screen overflow-x-clip bg-[#fafaf8] text-[#1a1a1a]" style={{ colorScheme: "light" }}>
+      <SiteNav />
 
       <ProductHero
-        category="Attorney Matching"
         name="Match AI"
-        icon={<UserCheck size={20} strokeWidth={2} />}
         tagline="The right attorney for every client."
         desc="Match AI scores each qualified lead against your firm's attorneys and recommends the best fit based on practice area, jurisdiction, and current workload. No manual assignment. No guesswork."
-        demo={<MatchAIDemo />}
+        scene="match"
       />
 
       <ProductStory story={MATCH_AI} features={features} />
 
-      <Footer />
+      <FinalCTA title={MATCH_AI.ctaTitle} />
+      <SiteFooter />
     </main>
   )
 }

@@ -1,10 +1,9 @@
-import Header from "../../components/Header"
-import Footer from "../../components/Footer"
+import SiteNav from "../../components/SiteNav"
+import FinalCTA from "../../components/home/FinalCTA"
+import SiteFooter from "../../components/home/SiteFooter"
 import ProductHero from "../../components/ProductHero"
 import ProductStory from "../../components/ProductStory"
 import { DRAFT_AI } from "../../components/productStories"
-import { FileText } from "lucide-react"
-import { DraftAIDemo } from "../../components/ProductDemos"
 
 const features = [
   { title: "Demand letter generation", desc: "Generates complete, properly structured demand letters from case facts in seconds, ready for attorney review and signature." },
@@ -17,21 +16,20 @@ const features = [
 
 export default function DraftAI() {
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white">
-      <Header />
+    <main className="min-h-screen overflow-x-clip bg-[#fafaf8] text-[#1a1a1a]" style={{ colorScheme: "light" }}>
+      <SiteNav />
 
       <ProductHero
-        category="Document Drafting"
         name="Draft AI"
-        icon={<FileText size={20} strokeWidth={2} />}
         tagline="First drafts from case facts. In seconds."
         desc="Draft AI generates demand letters, retainer agreements, motions, and filings directly from case data. Attorneys review and sign, not start from scratch."
-        demo={<DraftAIDemo />}
+        scene="draft"
       />
 
       <ProductStory story={DRAFT_AI} features={features} />
 
-      <Footer />
+      <FinalCTA title={DRAFT_AI.ctaTitle} />
+      <SiteFooter />
     </main>
   )
 }

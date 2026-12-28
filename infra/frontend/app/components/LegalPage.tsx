@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import Header from "./Header"
+import SiteNav from "./SiteNav"
 import Footer from "./Footer"
 
 export const LEGAL_UPDATED = "October 26, 2026"
@@ -19,7 +19,7 @@ export function LegalSection({ id, title, children }: { id?: string; title: stri
 export default function LegalPage({ title, intro, children }: { title: string; intro: ReactNode; children: ReactNode }) {
   return (
     <main className="min-h-screen bg-[#0a0a0a] text-white">
-      <Header />
+      <SiteNav />
       <article className="mx-auto max-w-3xl px-6 pt-36 pb-24">
         <p className="text-xs font-semibold uppercase tracking-widest text-white/35 mb-4">Legal</p>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">{title}</h1>
