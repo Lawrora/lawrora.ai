@@ -5,7 +5,7 @@ import { CheckCircle, ArrowRight, CalendarCheck } from "lucide-react"
 import DemoCalendar from "./DemoCalendar"
 
 const inputCls =
-  "w-full rounded-xl border border-white/10 bg-white/6 px-4 py-3 text-sm text-white placeholder:text-white/25 focus:outline-none focus:ring-1 focus:ring-white/20 transition-shadow"
+  "w-full rounded-lg border border-black/20 bg-white px-4 py-3 text-[16px] text-[#1a1a1a] placeholder:text-[#1a1a1a]/45 transition-colors focus:border-[#1a1a1a] focus:outline-none focus:ring-1 focus:ring-[#1a1a1a]"
 
 export default function DemoPageForm() {
   const [form, setForm] = useState({
@@ -85,31 +85,31 @@ export default function DemoPageForm() {
   if (status === "success") {
     return (
       <div className="flex flex-col items-center justify-center min-h-[500px] text-center gap-6 py-16">
-        <div className="w-16 h-16 rounded-full bg-white/10 border border-white/15 flex items-center justify-center">
-          <CheckCircle size={28} strokeWidth={1.8} className="text-white" />
+        <div className="w-16 h-16 rounded-full bg-[#d5eadb] flex items-center justify-center">
+          <CheckCircle size={28} strokeWidth={1.8} className="text-[#17472a]" />
         </div>
         <div>
-          <h3 className="text-2xl font-bold text-white mb-2">You&apos;re booked.</h3>
-          <p className="text-white/50 text-sm max-w-sm mx-auto leading-relaxed">
+          <h3 className="text-[26px] font-semibold tracking-[-0.03em] mb-2">You&apos;re booked.</h3>
+          <p className="text-[#1a1a1a]/75 text-[16px] max-w-sm mx-auto leading-relaxed">
             {confirmationSent ? (
               <>
                 We&apos;ve sent a calendar invite to{" "}
-                <span className="font-semibold text-white">{form.email}</span>.
+                <span className="font-semibold text-[#1a1a1a]">{form.email}</span>.
               </>
             ) : (
               <>
                 We couldn&apos;t email your confirmation to{" "}
-                <span className="font-semibold text-white">{form.email}</span>, but our team has your booking and will reach out.
+                <span className="font-semibold text-[#1a1a1a]">{form.email}</span>, but our team has your booking and will reach out.
               </>
             )}{" "}
             See you on{" "}
-            <span className="font-semibold text-white">
+            <span className="font-semibold text-[#1a1a1a]">
               {selectedDate?.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
             </span>{" "}at{" "}
-            <span className="font-semibold text-white">{selectedTime}</span>.
+            <span className="font-semibold text-[#1a1a1a]">{selectedTime}</span>.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2 justify-center text-xs text-white/35">
+        <div className="flex flex-wrap gap-2 justify-center text-[14px] text-[#1a1a1a]/65">
           {confirmationSent && <span>Check your inbox for the calendar invite.</span>}
         </div>
       </div>
@@ -121,17 +121,17 @@ export default function DemoPageForm() {
 
       {/* Section 1: Your information */}
       <div>
-        <p className="text-[10px] font-bold uppercase tracking-widest text-white/35 mb-5">
-          Your Information
+        <p className="text-[17px] font-semibold mb-4">
+          Your details
         </p>
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-white mb-1.5" htmlFor="demo-first">
-                First name <span className="text-white/25">*</span>
+              <label className="block text-[14px] font-medium mb-1.5" htmlFor="demo-first">
+                First name <span className="text-[#b8321f]">*</span>
               </label>
               <input
-                id="demo-first" type="text" required
+                id="demo-first" type="text" autoComplete="given-name" required
                 placeholder="Jane"
                 value={form.firstName}
                 onChange={(e) => set("firstName", e.target.value)}
@@ -139,11 +139,11 @@ export default function DemoPageForm() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-white mb-1.5" htmlFor="demo-last">
-                Last name <span className="text-white/25">*</span>
+              <label className="block text-[14px] font-medium mb-1.5" htmlFor="demo-last">
+                Last name <span className="text-[#b8321f]">*</span>
               </label>
               <input
-                id="demo-last" type="text" required
+                id="demo-last" type="text" autoComplete="family-name" required
                 placeholder="Smith"
                 value={form.lastName}
                 onChange={(e) => set("lastName", e.target.value)}
@@ -153,11 +153,11 @@ export default function DemoPageForm() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-white mb-1.5" htmlFor="demo-email">
-              Work email <span className="text-white/25">*</span>
+            <label className="block text-[14px] font-medium mb-1.5" htmlFor="demo-email">
+              Work email <span className="text-[#b8321f]">*</span>
             </label>
             <input
-              id="demo-email" type="email" required
+              id="demo-email" type="email" autoComplete="email" required
               placeholder="jane@smithlaw.com"
               value={form.email}
               onChange={(e) => set("email", e.target.value)}
@@ -166,11 +166,11 @@ export default function DemoPageForm() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-white mb-1.5" htmlFor="demo-phone">
-              Phone <span className="text-white/35">(optional)</span>
+            <label className="block text-[14px] font-medium mb-1.5" htmlFor="demo-phone">
+              Phone <span className="text-[#1a1a1a]/65">(optional)</span>
             </label>
             <input
-              id="demo-phone" type="tel"
+              id="demo-phone" type="tel" autoComplete="tel"
               placeholder="+1 (555) 000-0000"
               value={form.phone}
               onChange={(e) => set("phone", e.target.value)}
@@ -179,11 +179,11 @@ export default function DemoPageForm() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-white mb-1.5" htmlFor="demo-firm">
-              Firm name <span className="text-white/25">*</span>
+            <label className="block text-[14px] font-medium mb-1.5" htmlFor="demo-firm">
+              Firm name <span className="text-[#b8321f]">*</span>
             </label>
             <input
-              id="demo-firm" type="text" required
+              id="demo-firm" type="text" autoComplete="organization" required
               placeholder="Smith & Associates LLP"
               value={form.firm}
               onChange={(e) => set("firm", e.target.value)}
@@ -192,9 +192,9 @@ export default function DemoPageForm() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-white mb-1.5" htmlFor="demo-msg">
+            <label className="block text-[14px] font-medium mb-1.5" htmlFor="demo-msg">
               What&apos;s your biggest intake or admin pain point?{" "}
-              <span className="text-white/35">(optional)</span>
+              <span className="text-[#1a1a1a]/65">(optional)</span>
             </label>
             <textarea
               id="demo-msg" rows={3}
@@ -209,8 +209,8 @@ export default function DemoPageForm() {
 
       {/* Section 2: Calendar */}
       <div>
-        <p className="text-[10px] font-bold uppercase tracking-widest text-white/35 mb-5">
-          Pick a Date &amp; Time
+        <p className="text-[17px] font-semibold mb-4">
+          Date and time
         </p>
         <DemoCalendar
           onSelect={handleCalendarSelect}
@@ -222,20 +222,20 @@ export default function DemoPageForm() {
 
       {/* Confirmation row */}
       {selectedDate && selectedTime && (
-        <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/6 px-5 py-4 animate-fade-in">
-          <CalendarCheck size={16} strokeWidth={2} className="text-white/50 shrink-0" />
-          <p className="text-sm font-semibold text-white">
+        <div className="flex items-center gap-3 rounded-xl bg-[#d5eadb] px-5 py-4 text-[#17472a] animate-fade-in">
+          <CalendarCheck size={16} strokeWidth={2} className="shrink-0" />
+          <p className="text-[15px] font-semibold">
             {selectedDate.toLocaleDateString("en-US", {
               weekday: "long", month: "long", day: "numeric", year: "numeric",
             })}{" "}
-            at <span className="text-white">{selectedTime}</span>
+            at {selectedTime}
           </p>
         </div>
       )}
 
       {/* Error */}
       {status === "error" && (
-        <p className="text-xs text-red-500 text-center">
+        <p role="alert" className="text-[15px] font-medium text-[#b8321f]">
           {errorMessage}
         </p>
       )}
@@ -245,10 +245,10 @@ export default function DemoPageForm() {
         type="submit"
         disabled={!isReady || status === "loading"}
         className={[
-          "w-full flex items-center justify-center gap-2.5 rounded-full py-4.5 text-base md:text-lg font-semibold transition-all duration-200",
+          "w-full flex items-center justify-center gap-2.5 rounded-full py-4 text-[16px] font-semibold transition-all duration-200",
           isReady && status !== "loading"
-            ? "bg-white text-black hover:bg-white/85 cursor-pointer"
-            : "bg-white/10 text-white/35 cursor-not-allowed",
+            ? "bg-[#1a1a1a] text-white hover:bg-[#333] cursor-pointer"
+            : "bg-black/8 text-[#1a1a1a]/60 cursor-not-allowed",
         ].join(" ")}
       >
         {status === "loading" ? (
@@ -261,7 +261,7 @@ export default function DemoPageForm() {
         )}
       </button>
 
-      <p className="text-center text-xs text-white/40">
+      <p className="text-center text-[14px] text-[#1a1a1a]/65">
         No commitment. Just 30 focused minutes with someone who knows law firm intake.
       </p>
     </form>

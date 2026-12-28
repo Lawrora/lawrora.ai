@@ -37,7 +37,7 @@ export default function TermsOfService() {
           your legal team. Replies may be answered by an AI assistant until a team member joins.
         </p>
         <p>
-          <strong>Opt-in.</strong> You receive texts only after you agree to them, for example by ticking the consent
+          <strong>Opt-in.</strong>{" "}You receive texts only after you agree to them, for example by ticking the consent
           box on a firm&apos;s intake form, texting or calling the firm&apos;s intake line, or entering your mobile number to
           receive a passcode. Consent is not a condition of getting help or of any purchase.
         </p>

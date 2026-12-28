@@ -1,14 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import Link from "next/link"
 import Image from "next/image"
-import {
-  Car, House, HeartHandshake, Globe, Gavel, ScrollText, Briefcase, Building2, Check,
-  Scale, ArrowUpRight, ChevronRight,
-  type LucideIcon,
-} from "lucide-react"
-
 type Lever = { title: string; desc: string }
 type Automation = { title: string; desc: string }
 
@@ -29,7 +22,6 @@ type Result = { label: string; monthly: number; note: string }
 type Practice = {
   name: string
   tagline: string
-  icon: LucideIcon
   image: string
   live: boolean
   levers: [Lever, Lever, Lever]
@@ -46,7 +38,6 @@ const practices: Practice[] = [
   {
     name: "Personal Injury",
     tagline: "Accidents, injuries, claims",
-    icon: Car,
     image: "/media/free/practices/personal-injury.jpg",
     live: true,
     levers: [
@@ -84,7 +75,6 @@ const practices: Practice[] = [
   {
     name: "Real Estate",
     tagline: "Closings, title, leasing",
-    icon: House,
     image: "/media/free/practices/real-estate.jpg",
     live: true,
     levers: [
@@ -122,7 +112,6 @@ const practices: Practice[] = [
   {
     name: "Family Law",
     tagline: "Divorce, custody, support",
-    icon: HeartHandshake,
     image: "/media/free/practices/family-law.jpg",
     live: false,
     levers: [
@@ -160,7 +149,6 @@ const practices: Practice[] = [
   {
     name: "Immigration",
     tagline: "Visas, green cards, asylum",
-    icon: Globe,
     image: "/media/free/practices/immigration.jpg",
     live: false,
     levers: [
@@ -198,7 +186,6 @@ const practices: Practice[] = [
   {
     name: "Criminal Defense",
     tagline: "Arrests, charges, defense",
-    icon: Gavel,
     image: "/media/free/practices/criminal-defense.jpg",
     live: false,
     levers: [
@@ -236,7 +223,6 @@ const practices: Practice[] = [
   {
     name: "Estate Planning",
     tagline: "Wills, trusts, probate",
-    icon: ScrollText,
     image: "/media/free/practices/estate-planning.jpg",
     live: false,
     levers: [
@@ -274,7 +260,6 @@ const practices: Practice[] = [
   {
     name: "Employment Law",
     tagline: "Wages, discrimination, termination",
-    icon: Briefcase,
     image: "/media/free/practices/employment-law.jpg",
     live: false,
     levers: [
@@ -311,7 +296,6 @@ const practices: Practice[] = [
   {
     name: "Corporate / Business",
     tagline: "Formation, contracts, compliance",
-    icon: Building2,
     image: "/media/free/practices/corporate.jpg",
     live: false,
     levers: [
@@ -350,30 +334,29 @@ const practices: Practice[] = [
 const usd = (n: number) =>
   n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })
 
-// Card colours, in the same muted palette as the homepage; indexed by practice order
-const practiceColors = ["#6b8fc4", "#7fa383", "#a88b78", "#9a88cf", "#c4877a", "#5f9ea0", "#c9a25f", "#8a6f9e"]
+const HEADING = "text-[clamp(1.7rem,3.5vw,2.8rem)] font-semibold leading-[1.1] tracking-[-0.035em]"
 
 function NumberField({ field, value, onChange }: { field: InputField; value: number; onChange: (v: number) => void }) {
   return (
-    <label className="block">
-      <span className="block text-xs font-medium text-white/50 mb-2">{field.label}</span>
-      <div className="flex items-center rounded-xl border border-white/10 bg-white/5 focus-within:border-white/40 transition-colors">
-        {field.prefix && <span className="pl-4 text-white/40">{field.prefix}</span>}
+    <label className="flex flex-col justify-between gap-2">
+      <span className="text-[14px] leading-snug text-[#1a1a1a]/75">{field.label}</span>
+      <span className="flex items-center rounded-lg border border-black/20 bg-white transition-colors focus-within:border-[#1a1a1a] focus-within:ring-1 focus-within:ring-[#1a1a1a]">
+        {field.prefix && <span className="pl-3.5 text-[#1a1a1a]/65">{field.prefix}</span>}
         <input
           type="number"
           min={0}
           max={field.max}
           value={value}
           onChange={(e) => onChange(Math.max(0, Math.min(field.max ?? Infinity, e.target.valueAsNumber || 0)))}
-          className="w-full bg-transparent px-4 py-3 text-white text-lg font-semibold focus:outline-none tabular-nums"
+          className="w-full min-w-0 bg-transparent px-3.5 py-2.5 text-[17px] font-semibold tabular-nums focus:outline-none"
         />
-        {field.suffix && <span className="pr-4 text-white/40 text-sm whitespace-nowrap">{field.suffix}</span>}
-      </div>
+        {field.suffix && <span className="pr-3.5 text-[#1a1a1a]/65">{field.suffix}</span>}
+      </span>
     </label>
   )
 }
 
-function ProfitView({ practice, color }: { practice: Practice; color: string }) {
+function PracticeDetail({ practice }: { practice: Practice }) {
   const [values, setValues] = useState<Values>(() =>
     Object.fromEntries(practice.fields.map((f) => [f.id, f.value]))
   )
@@ -382,193 +365,119 @@ function ProfitView({ practice, color }: { practice: Practice; color: string }) 
 
   return (
     <div className="animate-fade-in">
-      {/* Photo banner, same treatment as the practice card */}
-      <div className="relative flex min-h-105 md:min-h-130 flex-col justify-end overflow-hidden rounded-4xl p-8 md:p-14 text-white" style={{ backgroundColor: color }}>
-        <Image src={practice.image} alt="" fill sizes="100vw" className="object-cover" priority />
-        <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/40 to-black/10" aria-hidden="true" />
-        <div className="relative">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-medium text-black">
-            <span className={`h-1.5 w-1.5 rounded-full ${practice.live ? "bg-emerald-500" : "bg-amber-500"}`} />
-            {practice.live ? `Live for ${practice.name} firms` : "Early access"}
-          </span>
-          <h2 className="mt-6 font-serif text-5xl md:text-7xl leading-[0.95] tracking-tight max-w-4xl">
-            What Lawrora is worth to your {practice.name} firm
-          </h2>
-          <p className="mt-6 text-base md:text-lg text-white/80 max-w-2xl">
+      {/* What it is worth */}
+      <section className="bg-[#f3f3f0] px-6 py-24 md:py-32">
+        <div className="mx-auto max-w-6xl">
+          <h2 className={`${HEADING} max-w-3xl`}>What Lawrora is worth to your {practice.name} firm</h2>
+          <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[#1a1a1a]/75">
             {practice.live
               ? `Lawrora is live for ${practice.name} firms today.`
               : `${practice.name} support is on our roadmap. Request a demo to join early access.`}
           </p>
-        </div>
-      </div>
-
-      {/* Profit levers */}
-      <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
-        {practice.levers.map((l, i) => (
-          <div key={l.title} className="flex min-h-72 flex-col rounded-4xl p-8 text-white" style={{ backgroundColor: color }}>
-            <span className="text-5xl font-semibold text-white/40 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-            <h3 className="mt-auto pt-10 text-2xl font-semibold leading-tight">{l.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-white/80">{l.desc}</p>
+          <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+            {practice.levers.map((l) => (
+              <div key={l.title} className="border-t-2 border-[#1a1a1a] pt-5">
+                <h3 className="text-[20px] font-semibold leading-snug tracking-tight">{l.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#1a1a1a]/75">{l.desc}</p>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </div>
+      </section>
 
       {/* Automations */}
-      <div className="mt-20 px-3 md:px-10">
-        <h3 className="text-3xl md:text-5xl font-bold tracking-tight">Automations built for {practice.name}</h3>
-        <p className="mt-4 text-base text-black/60 max-w-2xl">
-          The work Lawrora takes off your team&apos;s plate, from first contact to close.
-        </p>
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {practice.automations.map((a) => (
-            <div key={a.title} className="rounded-3xl bg-white p-7 shadow-[0_1px_0_rgba(0,0,0,0.04)]">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full text-white" style={{ backgroundColor: color }}>
-                <Check size={15} strokeWidth={3} />
-              </span>
-              <h4 className="mt-5 text-lg font-semibold">{a.title}</h4>
-              <p className="mt-2 text-sm leading-relaxed text-black/60">{a.desc}</p>
-            </div>
-          ))}
+      <section className="px-6 py-24 md:py-32">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 className={HEADING}>Automations built for {practice.name}</h2>
+            <p className="mt-5 max-w-sm text-[16px] leading-relaxed text-[#1a1a1a]/75">
+              The work Lawrora takes off your team&rsquo;s plate, from first contact to close.
+            </p>
+          </div>
+          <ul>
+            {practice.automations.map((a) => (
+              <li key={a.title} className="grid grid-cols-1 gap-x-8 gap-y-1.5 border-t border-black/15 py-6 last:border-b sm:grid-cols-2">
+                <h3 className="text-[17px] font-semibold leading-snug">{a.title}</h3>
+                <p className="text-[15px] leading-relaxed text-[#1a1a1a]/75">{a.desc}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
+      </section>
 
       {/* Estimator */}
-      <div className="mt-20 overflow-hidden rounded-4xl bg-[#0a0a0a] text-white">
-        <div className="relative px-6 py-12 md:px-14 md:py-16">
-          <div className="pointer-events-none absolute -left-40 top-1/3 h-[140%] w-[90%] rounded-full bg-white/5 blur-3xl" aria-hidden="true" />
-          <div className="relative">
-            <h3 className="text-3xl md:text-5xl font-semibold tracking-tight">Estimate your return</h3>
-            <p className="mt-4 text-base text-white/55 max-w-2xl">
-              Starting values are placeholders. Replace them with your firm&apos;s numbers.
-            </p>
-
-            <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 content-start">
-                {practice.fields.map((f) => (
-                  <NumberField
-                    key={f.id}
-                    field={f}
-                    value={values[f.id]}
-                    onChange={(v) => setValues((prev) => ({ ...prev, [f.id]: v }))}
-                  />
-                ))}
-              </div>
-
-              <div className="flex flex-col justify-between rounded-3xl border border-white/10 bg-white/5 p-8 md:p-10">
-                <div className="space-y-8">
+      <section className="bg-[#1a1a1a] px-6 py-24 text-white md:py-32">
+        <div className="mx-auto max-w-6xl">
+          <h2 className={HEADING}>Estimate your return</h2>
+          <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-white/75">
+            The starting numbers are only an example. Replace them with your firm&rsquo;s.
+          </p>
+          <div className="mt-12 grid grid-cols-1 overflow-hidden rounded-2xl text-[#1a1a1a] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+            <div className="grid grid-cols-1 content-start gap-x-6 gap-y-5 bg-[#fafaf8] p-6 sm:grid-cols-2 md:p-10">
+              {practice.fields.map((f) => (
+                <NumberField key={f.id} field={f} value={values[f.id]} onChange={(v) => setValues((prev) => ({ ...prev, [f.id]: v }))} />
+              ))}
+            </div>
+            <div className="flex flex-col justify-between gap-10 bg-[#ff8a75] p-6 md:p-10">
+              <div>
+                <p className="text-[16px] font-semibold">Potential added value per year</p>
+                <p aria-live="polite" className="mt-3 text-[clamp(2.6rem,5vw,4.2rem)] font-semibold leading-none tracking-[-0.04em] tabular-nums">{usd(annual)}</p>
+                <dl className="mt-8">
                   {results.map((r) => (
-                    <div key={r.label}>
-                      <p className="text-xs font-medium text-white/50 mb-2">{r.label}</p>
-                      <p className="text-3xl font-semibold tabular-nums">{usd(r.monthly)}<span className="text-base text-white/40 font-medium"> / month</span></p>
-                      <p className="text-xs text-white/40 mt-1">{r.note}</p>
+                    <div key={r.label} className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-black/25 py-3.5">
+                      <dt className="text-[15px] font-semibold">{r.label}</dt>
+                      <dd className="text-[15px] font-semibold tabular-nums">{usd(r.monthly)} a month</dd>
+                      <dd className="basis-full text-[14px]">{r.note}</dd>
                     </div>
                   ))}
-                  <div className="border-t border-white/10 pt-8">
-                    <p className="text-xs font-medium text-white/50 mb-2">Potential added value per year</p>
-                    <p className="text-5xl md:text-6xl font-semibold tabular-nums">{usd(annual)}</p>
-                  </div>
-                </div>
-                <div className="mt-10">
-                  <Link
-                    href="/demo"
-                    className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-white/85"
-                  >
-                    Request a Demo
-                    <ChevronRight size={16} strokeWidth={2.2} className="transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </Link>
-                  <p className="text-[11px] text-white/35 mt-4 leading-relaxed">
-                    Estimate only, based on the figures above. Actual results depend on your firm.
-                  </p>
-                </div>
+                </dl>
               </div>
+              <p className="text-[13px] leading-relaxed">This is an estimate from the numbers you enter, not a promise of results.</p>
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   )
 }
 
 export default function PracticeServices() {
-  const [selected, setSelected] = useState<number | null>(null)
-  const resultsRef = useRef<HTMLElement>(null)
-  const practice = selected === null ? null : practices[selected]
+  const [selected, setSelected] = useState(0)
+  const details = useRef<HTMLDivElement>(null)
 
   function choose(i: number) {
     setSelected(i)
-    requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }))
+    requestAnimationFrame(() => details.current?.scrollIntoView({ block: "start" }))
   }
 
   return (
     <>
-      {/* ── Hero: practice selector ──────────────────────────── */}
-      <section className="bg-[#0a0a0a] px-3 md:px-5 pt-18 pb-5" aria-labelledby="services-hero-heading">
-        <div className="rounded-4xl bg-linear-to-b from-[#b9b9b9] via-[#d6d6d6] to-[#f2f2f2] text-black px-6 md:px-14 lg:px-20 py-14 lg:py-20">
-          <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-black text-white">
-              <Scale size={20} strokeWidth={2} />
-            </span>
-            <div className="leading-tight">
-              <p className="text-base font-semibold">Services by practice area</p>
-              <p className="text-sm text-black/70">Pick yours to see what Lawrora automates</p>
-            </div>
-          </div>
-
-          <h1
-            id="services-hero-heading"
-            className="mt-8 font-serif text-[3.25rem] md:text-[6rem] xl:text-[7rem] leading-[0.95] tracking-tight"
-          >
-            What law do you practise?
+      <section className="px-6 pb-20 pt-32 md:pb-28 md:pt-40" aria-labelledby="services-hero-heading">
+        <div className="mx-auto max-w-6xl">
+          <h1 id="services-hero-heading" className="text-[clamp(2.5rem,5.2vw,4.9rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
+            What law do you practice?
           </h1>
+          <p className="mt-6 max-w-md text-[17px] leading-relaxed text-[#1a1a1a]/75">Pick yours to see what Lawrora automates.</p>
 
-          <div
-            className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
-            role="radiogroup"
-            aria-labelledby="services-hero-heading"
-          >
+          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:gap-x-6 lg:grid-cols-4">
             {practices.map((p, i) => {
-              const Icon = p.icon
               const active = selected === i
               return (
-                <button
-                  key={p.name}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => choose(i)}
-                  style={{ backgroundColor: practiceColors[i % practiceColors.length] }}
-                  className={`group relative flex min-h-56 flex-col items-start overflow-hidden rounded-3xl p-6 text-left text-white transition-all duration-300 ${
-                    active
-                      ? "ring-4 ring-black ring-offset-4 ring-offset-[#e0e0e0] -translate-y-1"
-                      : "hover:-translate-y-1 hover:shadow-xl"
-                  }`}
-                >
-                  <Image
-                    src={p.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-black/35" aria-hidden="true" />
-                  <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm">
-                    <Icon size={22} strokeWidth={1.75} />
+                <button key={p.name} type="button" aria-pressed={active} onClick={() => choose(i)} className="group flex cursor-pointer flex-col items-start text-left">
+                  <span className={`relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-black/10 outline-2 outline-offset-4 transition-[outline-color] duration-200 ${active ? "outline-[#1a1a1a]" : "outline-transparent"}`}>
+                    <Image
+                      src={p.image}
+                      alt=""
+                      fill
+                      preload={i < 4}
+                      sizes="(min-width: 1024px) 270px, 50vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
+                    />
                   </span>
-                  <span className="relative mt-auto pt-8 block text-2xl font-semibold leading-tight">{p.name}</span>
-                  <span className="relative mt-1 block text-sm text-white/80">{p.tagline}</span>
-                  <span className="absolute top-5 right-5 flex items-center gap-2">
-                    {p.live && (
-                      <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-black">
-                        Live
-                      </span>
-                    )}
-                    <span
-                      className={`flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
-                        active ? "bg-white text-black" : "bg-white/20 text-white group-hover:bg-white group-hover:text-black"
-                      }`}
-                    >
-                      {active ? <Check size={14} strokeWidth={3} /> : <ArrowUpRight size={14} strokeWidth={2.2} />}
-                    </span>
+                  <span className="mt-4 block text-[17px] font-semibold leading-snug tracking-tight">{p.name}</span>
+                  <span className="mt-0.5 block text-[14px] leading-snug text-[#1a1a1a]/70">{p.tagline}</span>
+                  <span className={`mt-2.5 inline-block rounded px-1.5 py-0.5 text-[12px] font-semibold ${p.live ? "bg-[#d5eadb] text-[#17472a]" : "bg-[#f6e3b4] text-[#5a4208]"}`}>
+                    {p.live ? "Live" : "Early access"}
                   </span>
                 </button>
               )
@@ -577,15 +486,10 @@ export default function PracticeServices() {
         </div>
       </section>
 
-      {/* ── Profit view for the selected practice ────────────── */}
-      {practice && selected !== null && (
-        <section ref={resultsRef} className="scroll-mt-16 bg-[#f5f0e8] text-black px-3 md:px-5 py-5 md:py-8">
-          <div className="mx-auto max-w-400">
-            {/* key resets the estimator to this practice's fields */}
-            <ProfitView key={practice.name} practice={practice} color={practiceColors[selected % practiceColors.length]} />
-          </div>
-        </section>
-      )}
+      {/* key resets the estimator to this practice's numbers */}
+      <div ref={details} className="scroll-mt-[68px]">
+        <PracticeDetail key={practices[selected].name} practice={practices[selected]} />
+      </div>
     </>
   )
 }
