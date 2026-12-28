@@ -137,7 +137,7 @@ export default function ProductStory({ story, features }: { story: Story; featur
               <span className="pointer-events-none absolute -top-1/2 left-1/4 h-[150%] w-1/2 rounded-full bg-(--accent) opacity-15 blur-3xl" aria-hidden="true" />
               <h2 className="relative font-serif text-4xl leading-[1.05] tracking-tight md:text-6xl">{story.ctaTitle}</h2>
               <Link href="/demo" className="relative mt-10 inline-flex items-center rounded-full bg-white px-9 py-4.5 text-base font-semibold text-black transition-colors duration-200 hover:bg-white/85 md:text-lg">
-                Book a Demo
+                Request a Demo
               </Link>
             </div>
           </FadeIn>

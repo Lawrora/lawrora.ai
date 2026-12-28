@@ -5,7 +5,7 @@ import Footer from "../components/Footer"
 import DemoPageForm from "../components/DemoPageForm"
 
 export const metadata: Metadata = {
-  title: "Book a Demo — See Lawrora Work on Your Real Intake",
+  title: "Request a Demo — See Lawrora Work on Your Real Intake",
   description:
     "30 minutes. No pitch deck. Watch Lawrora capture a lead, qualify a client, and draft a demand letter live on your actual workflow. HIPAA & SOC 2 compliant.",
   robots: { index: false, follow: false },
@@ -29,7 +29,7 @@ export default function DemoPage() {
 
             {/* The case for booking */}
             <aside className="lg:sticky lg:top-28">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-black/55">Book a demo</p>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-black/55">Request a demo</p>
               <h1 id="demo-heading" className="mt-5 font-serif text-[3.25rem] leading-[0.95] tracking-tight md:text-[4.75rem] lg:text-[4.25rem] xl:text-[5.25rem]">
                 See Lawrora answer <em className="pr-[0.12em]">your</em> intake line.
               </h1>

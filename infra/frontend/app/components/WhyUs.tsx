@@ -116,7 +116,7 @@ export default function WhyUs() {
 
         <FadeIn delay={300} className="mt-12 flex flex-wrap items-center justify-center gap-6">
           <Link href="/demo" className="inline-flex items-center rounded-full bg-white px-9 py-4.5 text-base md:text-lg font-semibold text-black hover:bg-white/85 transition-colors duration-200">
-            Book a Demo
+            Request a Demo
           </Link>
           <span className="flex items-center gap-2 text-sm text-white/55">
             <ShieldCheck size={17} strokeWidth={1.8} /> HIPAA &amp; SOC 2 Type II

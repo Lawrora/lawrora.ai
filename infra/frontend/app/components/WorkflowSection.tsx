@@ -260,7 +260,7 @@ export default function WorkflowSection() {
             href="/demo"
             className="inline-block bg-white text-black border border-black px-7 py-3 text-sm font-semibold hover:bg-black hover:text-white hover:border-white transition-colors w-fit"
           >
-            Book a Demo
+            Request a Demo
           </Link>
         </div>
 

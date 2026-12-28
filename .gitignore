@@ -44,6 +44,11 @@ __pycache__/
 .venv/
 venv/
 
+# Local test pages (never commit)
+infra/frontend/app/test/
+infra/frontend/app/test2/
+infra/frontend/public/test2/
+
 # Misc
 .vercel
 .cache/

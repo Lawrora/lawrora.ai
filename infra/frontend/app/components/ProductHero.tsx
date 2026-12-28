@@ -44,7 +44,7 @@ export default function ProductHero({
 
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <Link href="/demo" className="inline-flex items-center rounded-full border-2 border-white bg-black px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_0_1px_#000] hover:bg-[#222] transition-colors duration-200">
-                Book a Demo
+                Request a Demo
               </Link>
               <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-semibold underline underline-offset-4 hover:text-black/70">
                 Our Services

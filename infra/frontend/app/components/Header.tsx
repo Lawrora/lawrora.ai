@@ -212,7 +212,7 @@ export default function Header() {
                             onClick={() => setProductsOpen(false)}
                             className="group mt-8 inline-flex items-center justify-between rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-white/85"
                           >
-                            Book a demo
+                            Request a demo
                             <ArrowRight size={15} strokeWidth={2.2} className="transition-transform duration-200 group-hover:translate-x-0.5" />
                           </Link>
                         </div>
@@ -240,7 +240,7 @@ export default function Header() {
               href="/demo"
               className="inline-flex items-center px-5 py-2 text-sm font-semibold bg-white text-black border border-black hover:bg-black hover:text-white hover:border-white transition-all duration-200 hover:-translate-y-0.5"
             >
-              Book a Demo
+              Request a Demo
             </Link>
           </div>
 
@@ -298,7 +298,7 @@ export default function Header() {
               onClick={() => setMobileOpen(false)}
               className="block w-full text-center bg-white px-5 py-3 text-sm font-semibold text-black"
             >
-              Book a Demo
+              Request a Demo
             </Link>
           </div>
         )}

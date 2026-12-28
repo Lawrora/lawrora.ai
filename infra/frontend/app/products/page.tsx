@@ -53,7 +53,7 @@ export default function Products() {
             </FadeIn>
             <FadeIn delay={300}>
               <Link href="/demo" className="mt-8 inline-flex items-center gap-2 bg-black text-white border border-white px-8 py-4 text-sm font-bold tracking-wide hover:bg-white hover:text-black hover:border-black transition-colors duration-200">
-                Book a Demo →
+                Request a Demo →
               </Link>
             </FadeIn>
           </div>
@@ -77,7 +77,7 @@ export default function Products() {
                   href="/demo"
                   className="inline-flex items-center bg-white text-black border border-black px-8 py-4 text-sm font-bold tracking-wide hover:bg-black hover:text-white hover:border-white transition-colors duration-200"
                 >
-                  Book a Demo
+                  Request a Demo
                 </Link>
               </div>
             </div>

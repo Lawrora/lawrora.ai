@@ -473,7 +473,7 @@ function EndScene() {
       <Words text="Everything else, automated." delay={1400} className="mt-6 font-serif text-[30px] text-white/60 italic" />
       <div className="mt-6 flex animate-word items-center gap-4 opacity-0" style={{ animationDelay: "1900ms" }}>
         <span className="font-serif text-[26px] leading-none">Lawrora</span>
-        <span className="rounded-full bg-white px-5 py-2 text-[14px] font-semibold text-black">Book a demo</span>
+        <span className="rounded-full bg-white px-5 py-2 text-[14px] font-semibold text-black">Request a demo</span>
       </div>
     </div>
   )

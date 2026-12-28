@@ -1,0 +1,70 @@
+/* Homepage animations. Colors and layout live in HomePage.tsx. */
+@keyframes enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Problem visuals: start when the row scrolls into view (.is-on) */
+@keyframes t-type { from { clip-path: inset(0 100% -4px 0); } to { clip-path: inset(0 0 -4px 0); } }
+@keyframes t-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes t-late { from { opacity: 0; } to { opacity: 1; } }
+@keyframes t-lost {
+  0%        { opacity: 0; transform: translateX(-10px); }
+  15%       { opacity: 1; transform: translateX(0); }
+  50%, 100% { opacity: 0; transform: translateX(28px); filter: blur(4px); }
+}
+
+.t-type { display: inline-block; clip-path: inset(0 100% -4px 0); }
+.t-type.is-on { animation: t-type 0.55s steps(13) both; }
+.t-grow { transform: scaleX(0); transform-origin: left; }
+.t-grow.is-on { animation: t-grow 1s cubic-bezier(0.3, 0, 0.3, 1) both; }
+.t-late { opacity: 0; }
+.t-late.is-on { animation: t-late 0.5s ease both; }
+.t-lost { opacity: 0; }
+.t-lost.is-on { animation: t-lost 3.6s ease-in-out infinite both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .t-type, .t-grow, .t-late { animation: none !important; clip-path: none; transform: none; opacity: 1; }
+  .t-lost { animation: none !important; }
+}
+
+/* The hero phone light: two flashes, then a pause, like a ringing line */
+@keyframes t-ring {
+  0%, 18%   { opacity: 1; }
+  24%, 34%  { opacity: 0; }
+  40%, 58%  { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+.t-ring { animation: t-ring 3.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .t-ring { animation: none; }
+}
+
+/* Highlighter: sweeps across a phrase when its scene turns on */
+.t-mark {
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  padding: 0.05em 0.08em;
+  margin: 0 -0.08em;
+  border-radius: 0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.6s ease-out;
+}
+.t-mark.is-on { background-size: 100% 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .t-mark { transition: none; }
+}
+
+/* Voice bars beside the caller, and the three dots while research runs */
+@keyframes t-wave { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+@keyframes t-dot  { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
+.t-wave { transform: scaleY(0.25); }
+.t-wave.is-on { animation: t-wave 0.75s ease-in-out infinite; }
+.t-dot { animation: t-dot 1s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .t-wave.is-on, .t-dot { animation: none; }
+}

@@ -397,7 +397,7 @@ function ProfitView({ practice, color }: { practice: Practice; color: string }) 
           <p className="mt-6 text-base md:text-lg text-white/80 max-w-2xl">
             {practice.live
               ? `Lawrora is live for ${practice.name} firms today.`
-              : `${practice.name} support is on our roadmap. Book a demo to join early access.`}
+              : `${practice.name} support is on our roadmap. Request a demo to join early access.`}
           </p>
         </div>
       </div>
@@ -473,7 +473,7 @@ function ProfitView({ practice, color }: { practice: Practice; color: string }) 
                     href="/demo"
                     className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-white/85"
                   >
-                    Book a Demo
+                    Request a Demo
                     <ChevronRight size={16} strokeWidth={2.2} className="transition-transform duration-200 group-hover:translate-x-0.5" />
                   </Link>
                   <p className="text-[11px] text-white/35 mt-4 leading-relaxed">

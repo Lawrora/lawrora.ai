@@ -165,7 +165,7 @@ const jsonLd = {
         "@type": "Offer",
         price: "0",
         priceCurrency: "USD",
-        description: "Book a demo to get pricing for your firm",
+        description: "Request a demo to get pricing for your firm",
       },
       publisher: { "@id": `${siteUrl}/#organization` },
     },
